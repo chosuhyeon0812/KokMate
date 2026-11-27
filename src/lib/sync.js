@@ -15,6 +15,7 @@ export const syncEnabled = !!(SUPABASE_URL && SUPABASE_KEY);
 const TEAM_KEY = 'bm-team-v1'; // {code, name, version, dirty} - 지금 쓰고 있는 팀
 const TEAMS_KEY = 'bm-teams-v1'; // [{code, name}] - 이 기기에서 들어가 본 팀들 (골라서 바꿀 수 있게)
 const CREATED_KEY = 'bm-created-v1'; // [code] - 이 기기에서 만든 팀 (목록에서 지워도 남고, 팀 삭제하면 빠진다)
+const PREV_KEY = 'bm-prev-team'; // 바로 전에 쓰던 팀 코드 (지금 팀을 지우면 이 팀으로 돌아간다)
 const MAX_CREATED = 3; // 한 폰에서 만들 수 있는 팀 수
 const LEFTOVER_KEY = 'bm-offline-leftover'; // 서버에 못 올리고 덮인 이 기기 데이터 (혹시 몰라 남겨둠)
 const POLL_MS = 15000;
@@ -315,6 +316,7 @@ export async function createTeam(name) {
   const fresh = !!team;
   const start = fresh ? { ...emptyState(), teamName: name } : getState();
   await rpc('create_team', { p_code: code, p_name: name, p_state: start });
+  if (team) localStorage.setItem(PREV_KEY, team.code);
   team = { code, name, version: 1, dirty: false };
   queue = [];
   setCreated([...created, code]);
@@ -331,6 +333,7 @@ export async function previewTeam(code) {
 
 // 팀에 참여한다. 이 기기의 데이터는 팀 데이터로 바뀐다.
 export function joinTeam(code, row) {
+  if (team && team.code !== code) localStorage.setItem(PREV_KEY, team.code);
   team = { code, name: nameOf(row), version: row.version, dirty: false };
   queue = [];
   applyRemoteState(row.state);
@@ -379,7 +382,9 @@ export function leaveTeam() {
 // 기억해 둔 다른 팀이 있으면 그 팀으로 바꾸고, 없으면 이 기기 데이터를 지우고 처음 화면으로 돌아간다.
 export async function leaveTeamAndClear() {
   const code = team && team.code;
-  const other = teams.find(t => t.code !== code);
+  // 바로 전에 쓰던 팀으로. 없으면 목록에서 첫 번째 다른 팀.
+  const prev = localStorage.getItem(PREV_KEY);
+  const other = teams.find(t => t.code === prev && t.code !== code) || teams.find(t => t.code !== code);
   if (other) {
     try {
       const row = await fetchTeam(other.code);

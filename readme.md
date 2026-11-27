@@ -159,6 +159,10 @@ npm run preview  # 빌드 결과 미리보기
 
 **방문자 수**: Vercel Web Analytics(`@vercel/analytics`)를 붙여 두었다. Vercel 대시보드 → 프로젝트 → **Analytics** 탭에서 날짜별 방문자(Visitors) · 앱 연 횟수(Page Views) · 기기 종류를 본다. 대시보드에서 Web Analytics를 켜 둔 뒤부터 쌓이고, 초대 링크의 팀 코드(`?team=`)는 보내지 않는다. 내 컴퓨터(`npm run dev`)에서는 세지 않는다.
 
+**오류 알림**: Sentry(`@sentry/react`)를 붙여 두었다. sentry.io에서 React 프로젝트를 만들고 DSN 주소를 Vercel → Settings → Environment Variables에 `VITE_SENTRY_DSN`으로 넣은 뒤 다시 배포하면 켜진다. 안 넣으면 꺼져 있고, 내 컴퓨터에서도 안 보낸다. 팀 코드(`?team=`)는 보내지 않는다.
+
+**개인정보 처리방침**: 초안이 `docs/개인정보-처리방침.md`에 있다. 카카오 로그인을 넣을 때 고쳐서 앱 안에 페이지로 넣는다.
+
 ### 폴더 구조
 
 - `src/App.jsx` — 화면 틀(화면 넘김, 맨 위 `‹`, 아래 탭 줄, 모달, 확인 창, 처음 화면)

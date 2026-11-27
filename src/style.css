@@ -467,7 +467,11 @@ tr:last-child td{border-bottom:none}
 .help-more summary::-webkit-details-marker{display:none}
 .help-more summary::after{content:'＋';color:var(--muted);font-weight:800}
 .help-more[open] summary::after{content:'－'}
-.help-more p{margin:0;padding:0 14px 14px;font-size:.98rem;line-height:1.6;color:var(--text)}
+.help-more ul{margin:0;padding:0 14px 14px 32px;font-size:.98rem;line-height:1.6;color:var(--text)}
+.help-more li+li{margin-top:2px}
+.help-step-line b,.help-more li b{font-weight:900;color:var(--primary-dark)}
+.help-group+.help-group{margin-top:14px}
+.help-group-title{margin:0 0 8px 2px;font-size:.88rem;font-weight:800;color:var(--muted)}
 .team-name-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px}
 .team-title{font-weight:800;font-size:1.05rem;color:var(--primary-dark)}
 .sync-status{font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:20px}
@@ -708,7 +712,8 @@ main{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
 }
 
 /* 설정: 글자 크기 */
-.font-size-setting{display:flex;flex-direction:column;gap:8px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--border)}
+.font-size-setting{display:flex;flex-direction:column;gap:8px}
+.font-size-setting h2{margin:0}
 .font-size-setting .pill-toggle{align-self:flex-start}
 
 /* 앱을 열 때 맨 앞에 잠깐 보이는 초록 화면 (브랜드 가이드보드 휴대폰 화면) */
@@ -974,3 +979,33 @@ tbody td:first-child,.shuttle-table td.name-edit{font-weight:800}
 .pick-title{flex-wrap:nowrap}
 .pick-rec{flex:none;width:44px;height:44px;border:none;border-radius:50%;background:#fff6d6;font-size:1.5rem;line-height:1;cursor:pointer;display:grid;place-items:center}
 .pick-rec:active{transform:scale(.9)}
+/* (예전 팀 나가기 옆 버튼) 되돌릴 수 없는 쪽이라 흰 바탕 + 빨간 테두리로 구별 (.btn 뒤에 둬야 테두리가 안 지워진다) */
+.team-leave{display:flex;gap:8px;flex-wrap:wrap}
+.btn-danger-outline{background:#fff;color:var(--danger);border:2px solid var(--danger)}
+.btn-danger-outline:hover{background:var(--danger-pale)}
+/* 설정 맨 아래 작은 "팀 삭제" 글자 버튼 */
+.team-delete{text-align:center;margin:28px 0 8px}
+.team-delete button{background:none;border:0;padding:6px 10px;font-size:.8rem;color:var(--muted);text-decoration:underline;cursor:pointer}
+.team-delete button:hover{color:var(--danger)}
+
+/* 내 팀 창 (홈 팀 이름 · 설정 팀 이름 줄을 누르면 뜬다) */
+.team-list{display:flex;flex-direction:column;gap:8px;margin:4px 0 10px}
+.team-list-item{display:flex;align-items:center;gap:4px;padding:4px 6px 4px 4px;border-radius:14px;border:2px solid var(--border);background:#fff}
+.team-list-item.on{border-color:var(--primary);background:var(--primary-pale-2)}
+.team-list-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:10px;border:0;background:none;font:inherit;text-align:left;cursor:pointer}
+.team-list-item.on .team-list-main{cursor:default}
+.team-list-radio{flex-shrink:0;width:18px;height:18px;border-radius:50%;border:2px solid var(--border)}
+.team-list-radio.on{border:5px solid var(--primary)}
+.team-list-name{flex:1;min-width:0;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team-list-busy{flex-shrink:0;font-size:.8rem;color:var(--muted)}
+.team-list-icon{flex-shrink:0;width:38px;height:38px;border:0;border-radius:10px;background:none;font-size:1rem;cursor:pointer}
+.team-list-icon:hover{background:rgba(0,0,0,.05)}
+.team-list-icon.save{color:var(--primary-dark);font-weight:900}
+.team-list-item.editing{padding:6px}
+.team-list-item.editing input{flex:1;min-width:0;padding:12px 14px;border:2px solid var(--primary-light);border-radius:10px;background:#fff;font:inherit;font-size:1.1rem;font-weight:800;color:var(--primary-dark);outline:none}
+.team-add .team-form input{width:100%;padding:13px 14px;font-size:1.05rem;margin-bottom:10px}
+.team-list-add{width:100%;padding:12px;border:2px dashed var(--border);border-radius:14px;background:none;font:inherit;font-weight:800;color:var(--primary-dark);cursor:pointer}
+.team-list-add:hover{border-color:var(--primary)}
+.team-add{padding:12px;border:1px dashed var(--border);border-radius:14px}
+.team-info-more{flex-shrink:0;font-size:.85rem;font-weight:800;color:var(--primary-dark)}
+button.menu-team{border:0;font-family:inherit;cursor:pointer}

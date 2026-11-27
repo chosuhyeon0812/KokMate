@@ -5,6 +5,7 @@ import { useUI } from '../ui';
 import Mascot from '../components/Mascot';
 import Icon from '../components/Icons';
 import { useSync } from '../lib/sync';
+import { useTeamManager } from '../components/TeamCard';
 
 // 메뉴 카드 아이콘은 아래 탭 줄과 같은 선 그림 (components/Icons)
 function MenuIcon({ name }) {
@@ -42,6 +43,7 @@ function todayLabel(d = new Date()) {
 export default function Menu() {
   const { switchView } = useUI();
   const { team } = useSync();
+  const openSwitcher = useTeamManager();
   const [greeting] = useState(pickGreeting);
   const items = [
     { key: 'shuttles', tone: 'orange', title: '셔틀콕' },
@@ -63,7 +65,8 @@ export default function Menu() {
         </div>
       </div>
       <div className="menu-hello">
-        {team && <span className="menu-team">{team.name}</span>}
+        {/* 팀 이름을 누르면 이 폰에 넣어둔 다른 팀으로 바꿀 수 있다 */}
+        {team && <button type="button" className="menu-team" onClick={openSwitcher}>{team.name} <span aria-hidden="true">▾</span></button>}
         <span className="menu-date">{todayLabel()}</span>
         <p className="menu-greet">{greeting}</p>
       </div>

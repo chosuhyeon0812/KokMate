@@ -88,7 +88,20 @@ begin
 end;
 $$;
 
+-- 팀 삭제: 서버의 팀 데이터를 통째로 지운다. 지웠으면 true, 없는 코드면 false.
+create or replace function public.delete_team(p_code text)
+returns boolean
+language plpgsql security definer set search_path = public
+as $$
+begin
+  delete from teams where code = p_code;
+  return found;
+end;
+$$;
+
 revoke all on function public.check_state_size(jsonb) from public;
+revoke all on function public.delete_team(text) from public;
+grant execute on function public.delete_team(text) to anon, authenticated;
 revoke all on function public.create_team(text, text, jsonb) from public;
 revoke all on function public.get_team(text) from public;
 revoke all on function public.get_team_version(text) from public;

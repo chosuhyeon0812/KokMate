@@ -13,6 +13,11 @@ function defaultState() {
   };
 }
 
+// 새 팀을 빈 명단으로 만들 때 쓴다.
+export function emptyState() {
+  return defaultState();
+}
+
 // 새 기기는 빈 명단으로 시작한다. (모임 회원은 팀에 참여하면 팀 데이터로 들어온다)
 function loadState() {
   return readSavedState();

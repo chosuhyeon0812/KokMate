@@ -50,7 +50,7 @@ export default function Stats() {
         <h2 className="mb0">오늘 순위</h2>
         <div className="row-actions">
           {todays.length > 0 && <ShareButton onClick={shareTodayImage} />}
-          <button type="button" className="quiet-pill" onClick={reset}>초기화</button>
+          {state.games.some(g => g.status === 'done') && <button type="button" className="quiet-pill" onClick={reset}>초기화</button>}
         </div>
       </div>
       {todays.length === 0 ? <EmptyHint>"매칭" 화면에서 오늘 참석자를 먼저 선택하세요.</EmptyHint> : (

@@ -9,7 +9,7 @@ import Help from './views/Help';
 import Settings from './views/Settings';
 import Welcome from './views/Welcome';
 import { isFreshDevice, getState } from './store';
-import { isSessionStale, endStaleSession, staleSessionLabel } from './actions';
+import { isSessionStale, endStaleSession, staleSessionLabel, liveCourts } from './actions';
 import { syncEnabled, useSync, WELCOME_DONE_KEY, readInviteCode } from './lib/sync';
 import Splash from './components/Splash';
 import Icon from './components/Icons';
@@ -121,6 +121,12 @@ export default function App() {
       if (askedStale.current || !isSessionStale(getState())) return;
       askedStale.current = true;
       const date = staleSessionLabel(getState());
+      // 안 끝난 경기가 남아 있으면 바로 저장하지 않고, 매칭 화면에서 먼저 종료하거나 취소하게 한다.
+      const live = liveCourts(getState());
+      if (live.length) {
+        if (await ui.ask(`${date} 모임의 ${live.join(', ')}번 코트 경기가 아직 안 끝났어요. 먼저 경기를 종료하거나 취소한 뒤 "지난 모임 저장"을 눌러 주세요.`, { title: '지난 모임 저장', ok: '매칭으로 가기', cancel: '나중에' })) ui.switchView('home');
+        return;
+      }
       const yes = await ui.ask(`${date} 모임이 아직 종료되지 않았어요. 그날 기록을 "기록" 화면에 저장하고 오늘 모임을 새로 시작할까요?`, { title: '지난 모임 저장', ok: '저장하기', cancel: '나중에' });
       if (yes && endStaleSession()) ui.toast(`${date} 모임 기록을 저장했어요.`);
     };

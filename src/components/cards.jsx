@@ -135,7 +135,7 @@ function LiveGameMenu({ gameId }) {
         <button className="btn btn-accent" onClick={replay}>같은 멤버로 한 게임 더</button>
         <button className="btn btn-outline" onClick={() => openModal(<PlayerPicker mode="editGame" gameId={g.id} />, { wide: true })}>선수 바꾸기</button>
         <button className="btn btn-outline" onClick={() => setMovingCourt(true)}>코트 바꾸기</button>
-        <button className="btn btn-danger" onClick={cancel}>경기 취소</button>
+        <button className="btn btn-danger-outline" onClick={cancel}>경기 취소</button>
       </div>
       <div className="modal-actions"><button className="btn btn-ghost" onClick={closeModal}>닫기</button></div>
     </>

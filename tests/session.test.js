@@ -1,6 +1,6 @@
 // 모임 종료 / 깜빡했을 때 다음 날 저장
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
-import { endSession, endStaleSession, isSessionStale } from '../src/actions';
+import { endSession, endStaleSession, isSessionStale, clearSession, endGame } from '../src/actions';
 import { setup, getState, player, game, MIN } from './helpers';
 
 const HOUR = 60 * MIN;
@@ -59,6 +59,23 @@ describe('모임 종료', () => {
   });
 });
 
+describe('기록 없이 모임 비우기', () => {
+  test('참석자·게스트·코트가 비워지고 기록은 안 남는다', () => {
+    setup({ players: [player('a', '김민수'), player('g', '홍길동', { role: 'guest' })] });
+    clearSession();
+    const st = getState();
+    expect(st.players.map(p => [p.name, p.active])).toEqual([['김민수', false]]);
+    expect(st.settings.courts).toEqual([]);
+    expect(st.sessionHistory).toEqual([]);
+  });
+
+  test('경기가 있으면 비우지 않는다', () => {
+    meetingWithGuest();
+    clearSession();
+    expect(getState().games).toHaveLength(2);
+  });
+});
+
 describe('모임 종료를 깜빡했을 때 (다음 날 저장)', () => {
   test('날짜가 바뀌고 마지막 경기 후 6시간이 지나면 저장 대상이다', () => {
     meetingWithGuest();
@@ -79,14 +96,19 @@ describe('모임 종료를 깜빡했을 때 (다음 날 저장)', () => {
     expect(isSessionStale(getState())).toBe(false);
   });
 
-  test('"경기 종료"를 안 누른 경기도 친 경기로 쳐서 함께 저장한다', () => {
+  test('안 끝난 경기가 남아 있으면 저장하지 않고, 종료한 뒤 모임한 날짜로 저장한다', () => {
     setup({
       players: ['a', 'b', 'c', 'd'].map(id => player(id, id)),
       games: [game('g1', 1, ['a', 'b', 'c', 'd'])], // 진행 중인 채로 남은 경기
     });
     vi.setSystemTime(Date.now() + 12 * HOUR + 24 * HOUR);
+    expect(endStaleSession()).toBe(false);
+    expect(getState().games).toHaveLength(1);
+    endGame('g1', {});
+    expect(isSessionStale(getState())).toBe(true); // 오늘 종료를 눌러도 지난 모임으로 남는다
     expect(endStaleSession()).toBe(true);
     const s = getState().sessionHistory[0];
+    expect(s.date).toBe('2026-10-22');
     expect(s.totalGames).toBe(1);
     expect(s.participants.every(p => p.totalGames === 1)).toBe(true);
   });

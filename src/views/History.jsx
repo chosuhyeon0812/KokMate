@@ -59,7 +59,6 @@ export function SessionHistoryCard() {
   if (state.sessionHistory.length === 0) {
     return (
       <div className="card">
-        <h2>지난 모임 기록</h2>
         <EmptyHint>아직 저장된 모임이 없어요. 모임이 끝나면 "매칭" 화면의 "모임 종료"를 눌러 저장하세요.</EmptyHint>
       </div>
     );
@@ -103,7 +102,6 @@ export function SessionHistoryCard() {
 
   return (
     <div className="card">
-      <h2>지난 모임 기록</h2>
       <div className="cal-head">
         <button type="button" className="cal-nav" aria-label="지난달" onClick={() => moveMonth(-1)}>‹</button>
         <div className="cal-title">{year}년 {month}월</div>

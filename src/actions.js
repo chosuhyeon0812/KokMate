@@ -230,6 +230,20 @@ export function resetToday() {
   update(clearSessionData);
 }
 
+// 기록 없이 모임 비우기: 참석자·게스트·코트까지 푼다. 그 사이 다른 기기에서 경기를 시작했으면 지우지 않는다.
+export function clearSession() {
+  update(d => {
+    if (d.games.length) return;
+    clearSessionData(d);
+    clearForNextSession(d);
+  });
+}
+
+// 아직 안 끝난 경기의 코트 번호들. 남아 있으면 모임을 종료(저장)할 수 없다.
+export function liveCourts(state) {
+  return state.games.filter(g => g.status === 'progress').map(g => g.court).sort((a, b) => a - b);
+}
+
 // 이번 모임에서 끝난 경기. "모임 종료" 전까지의 경기가 전부 이번 모임이라 날짜로 거르지 않는다.
 // (자정을 넘기거나 종료를 깜빡하고 다음 날 열어도 기록이 그대로 보이고 저장되도록)
 export function sessionDoneGames(state) {
@@ -275,10 +289,11 @@ export function endSession() {
   update(endSessionIn);
 }
 
-// 모임 종료를 안 누른 채 날짜가 바뀌었는지. 자정을 넘겨 계속 치는 중일 수도 있으니, 마지막 경기 후 6시간이 지났을 때만 지난 모임으로 본다.
+// 모임 종료를 안 누른 채 날짜가 바뀌었는지. 자정을 넘겨 계속 치는 중일 수도 있으니, 마지막 경기를 시작하고 6시간이 지났을 때만 지난 모임으로 본다.
+// (끝난 시각으로 보면, 다음 날 남은 경기를 종료하는 순간 '지난 모임'이 아니게 된다)
 export function isSessionStale(state, now = Date.now()) {
   const startedOn = sessionDate(state);
-  const lastActivity = Math.max(0, ...state.games.map(g => g.endTime || g.startTime));
+  const lastActivity = Math.max(0, ...state.games.map(g => g.startTime));
   return !!startedOn && startedOn !== todayStr(now) && now - lastActivity > 6 * 3600000;
 }
 
@@ -289,17 +304,13 @@ export function staleSessionLabel(state) {
 }
 
 // 지난 모임을 종료해 기록에 저장한다. 저장했으면 true.
-// 경기 종료를 안 누른 경기도 친 경기이므로 끝난 것으로 쳐서 함께 저장한다.
+// 진행 중인 경기가 남아 있으면 저장하지 않는다. (친 경기인지 알 수 없어서 먼저 종료하거나 취소하게 한다)
 // 팀 공유 중 다른 기기가 먼저 저장했으면 서버 데이터 위에서 다시 확인하므로 두 번 저장되지 않는다.
 export function endStaleSession() {
-  if (!isSessionStale(getState())) return false;
+  const canSave = s => isSessionStale(s) && !liveCourts(s).length;
+  if (!canSave(getState())) return false;
   update(d => {
-    if (!isSessionStale(d)) return;
-    d.games.filter(g => g.status === 'progress').forEach(g => {
-      Object.assign(g, { endTime: g.startTime, status: 'done' });
-      applyResult(d, g, 1);
-    });
-    endSessionIn(d);
+    if (canSave(d)) endSessionIn(d);
   });
   return true;
 }

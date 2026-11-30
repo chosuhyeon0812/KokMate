@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useAppState } from '../store';
 import { useUI } from '../ui';
-import { EmptyHint, ShareButton } from '../components/cards';
+import { EmptyHint, RankLabel, RankName, ShareButton } from '../components/cards';
 import PlayerFormModal from '../modals/PlayerFormModal';
 import { todayStr, dateLabel } from '../lib/utils';
 import { cumulativeRows, agoLabel, LONG_ABSENT_DAYS } from '../lib/cumulative';
@@ -99,8 +99,8 @@ export default function Cumulative() {
               <tbody>
                 {sorted.map((r, i) => (
                   <tr key={r.key} className="clickable-row" onClick={() => openModal(<PlayerFormModal playerId={r.key} />)}>
-                    <td>{ranks[i]}</td>
-                    <td>{r.name} <span className="name-level">{r.level}</span></td>
+                    <td className="rank-cell"><RankLabel rank={ranks[i]} /></td>
+                    <td><RankName person={r} /></td>
                     <td className={sortBy === 'attend' && r.attend === topAttend && topAttend > 0 ? 'rank-1' : ''}>{r.attend}번</td>
                     <td className={sortBy === 'games' && r.games === topGames && topGames > 0 ? 'rank-1' : ''}>{r.games}</td>
                     <td style={r.days == null || r.days >= LONG_ABSENT_DAYS ? { color: 'var(--danger)', fontWeight: 700 } : undefined}>{agoLabel(r.days)}</td>

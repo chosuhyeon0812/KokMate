@@ -74,7 +74,7 @@ export default function PlayerFormModal({ playerId }) {
         {role === 'guest' && <span className="field-note">모임 종료 시 명단에서 빠져요 (기록은 남음). 자주 오면 일반 회원으로!</span>}
       </div>
       <div className="modal-actions">
-        {player && <button className="btn btn-danger" style={{ marginRight: 'auto' }} onClick={remove}>삭제</button>}
+        {player && <button className="btn btn-danger-outline" style={{ marginRight: 'auto' }} onClick={remove}>삭제</button>}
         <button className="btn btn-ghost" onClick={closeModal}>취소</button>
         <button className="btn btn-primary" onClick={save}>{player ? '저장' : '추가'}</button>
       </div>

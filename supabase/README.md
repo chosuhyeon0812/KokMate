@@ -4,7 +4,7 @@
 > 주소와 공개 키는 `src/supabaseConfig.js`에 들어 있습니다. 아래 순서는 새 프로젝트로 다시 만들 때 참고용입니다.
 
 팀 공유 기능은 Supabase 프로젝트 주소와 공개 키만 넣으면 켜집니다. (`src/supabaseConfig.js`가 비어 있으면 팀 기능이 숨겨짐)
-아래 1~3번을 하고, 3번에서 복사한 두 값을 Claude에게 붙여넣어 주세요. (10분 정도)
+아래 1~3번을 순서대로 하면 됩니다. (10분 정도)
 
 ## 1. 가입하고 프로젝트 만들기
 
@@ -12,7 +12,7 @@
 2. **New project** 클릭
    - Name: `badminton-matcher`
    - Database Password: **Generate a password** 누르고, 메모장 등에 따로 적어두기
-     (**Claude에게 보내지 말 것.** 앱에는 필요 없음)
+     (**남에게 보내거나 코드에 넣지 말 것.** 앱에는 필요 없음)
    - Region: **Northeast Asia (Seoul)**
    - Plan: **Free**
 3. **Create new project** 누르고 2분 정도 기다리기
@@ -23,14 +23,15 @@
 2. 이 폴더의 `schema.sql` 내용을 **전부 복사**해서 붙여넣기
 3. 오른쪽 아래 **Run** → "Success. No rows returned" 가 나오면 끝
 
-## 3. 주소와 공개 키 복사해서 Claude에게 보내기
+## 3. 주소와 공개 키를 앱에 넣기
 
-왼쪽 아래 **Project Settings → API Keys** (또는 Data API) 에서:
+1. 왼쪽 아래 **Project Settings → API Keys** (또는 Data API) 에서 두 값을 복사
+   - **Project URL**: `https://○○○○.supabase.co`
+   - **Publishable key**: `sb_publishable_...` 로 시작 (예전 화면이면 **anon public** 키)
+2. `src/supabaseConfig.js`의 `SUPABASE_URL`, `SUPABASE_KEY`에 붙여넣고 저장
+3. 푸시하면 자동으로 배포되고, 앱에 팀 공유가 켜짐
 
-- **Project URL**: `https://○○○○.supabase.co`
-- **Publishable key**: `sb_publishable_...` 로 시작 (예전 화면이면 **anon public** 키)
-
-⚠️ **secret 키 / service_role 키는 절대 보내지 말 것.** 그 키가 있으면 모든 데이터를 마음대로 바꿀 수 있음.
+⚠️ **secret 키 / service_role 키는 절대 코드에 넣거나 남에게 보내지 말 것.** 그 키가 있으면 모든 데이터를 마음대로 바꿀 수 있음.
 publishable(anon) 키는 원래 앱에 넣는 공개용이라 괜찮음.
 
 ## 알아둘 점

@@ -312,6 +312,7 @@ tr:last-child td{border-bottom:none}
 .ask-root{z-index:1100}
 .ask-box{max-width:380px}
 .ask-message{white-space:pre-line;font-size:1rem;line-height:1.6;color:var(--text);margin:0 0 4px}
+.ask-box h3,.ask-message{word-break:keep-all;overflow-wrap:anywhere}
 .modal-box{
   background:#fff;border-radius:18px;padding:22px;max-width:30rem;width:100%;
   max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;box-shadow:var(--shadow-lg);
@@ -498,6 +499,8 @@ tr:last-child td{border-bottom:none}
 .quiet-pill{display:inline-flex;align-items:center;height:36px;padding:0 15px;border:1.5px solid #cfd8d3;border-radius:999px;background:#fff;color:var(--muted);font:inherit;font-size:.88rem;font-weight:800;line-height:1.2;cursor:pointer;transition:color .15s ease, border-color .15s ease, background-color .15s ease}
 .quiet-pill:hover,.quiet-pill:focus-visible{color:var(--danger);border-color:var(--danger);background:var(--danger-pale)}
 .quiet-pill:active{transform:scale(.96)}
+/* 진행 중인 경기가 있어 아직 종료할 수 없을 때: 흐리게. 누르면 이유를 알려준다 */
+.quiet-pill.blocked,.quiet-pill.blocked:hover,.quiet-pill.blocked:focus-visible{color:#aab5af;border-color:#e1e7e3;background:#f3f5f4;cursor:not-allowed}
 /* 오늘 모임 카드: 참석 인원 한 줄 (누르면 참석자 바꾸기) */
 .attend-summary{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;width:100%;padding:12px 16px;border:2px solid var(--primary);border-radius:16px;background:var(--primary-pale);color:var(--text);font:inherit;text-align:left;cursor:pointer}
 .attend-summary:hover,.attend-summary:focus-visible{background:var(--primary-pale-2)}
@@ -1009,3 +1012,10 @@ tbody td:first-child,.shuttle-table td.name-edit{font-weight:800}
 .team-add{padding:12px;border:1px dashed var(--border);border-radius:14px}
 .team-info-more{flex-shrink:0;font-size:.85rem;font-weight:800;color:var(--primary-dark)}
 button.menu-team{border:0;font-family:inherit;cursor:pointer}
+
+/* 사람 카드: 글자를 크게 하거나 이름이 길어도 칸 밖으로 안 나가게, 칸 너비에 맞춰 이름 글자를 줄인다. (--name-len 은 nameFit 에서) */
+.team-line.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.name-chip.with-meta,.bench-chip,.player-grid .player-tile{container-type:inline-size;min-width:0}
+.name-chip.with-meta .chip-name,.bench-chip .bench-name,
+.player-grid:not(.attend-grid) .player-tile .tile-name{font-size:min(1.7rem,calc(100cqw / var(--name-len,4)))}
+.attend-grid .player-tile .tile-name{font-size:min(1.5rem,calc(100cqw / var(--name-len,4)))}

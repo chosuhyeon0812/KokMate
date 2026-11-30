@@ -8,7 +8,7 @@ import {
   playerById, availablePlayers, playingPlayerIds, waitingModalPlayers, waitingCounts,
   fairnessCompare, freeCourts, waitLabel, LONG_REST_MS, teamSize,
 } from '../lib/selectors';
-import { EmptyHint, GuestTag } from '../components/cards';
+import { EmptyHint, GuestTag, nameFit } from '../components/cards';
 import { rankFills } from '../lib/matching';
 
 const emptySlots = size => Array(size).fill(null);
@@ -190,7 +190,7 @@ export default function PlayerPicker({ mode, presetCourt, waitingId, gameId }) {
         const longRest = !isPlaying && p.restSince && Date.now() - p.restSince >= LONG_REST_MS;
         const disabled = full && i === -1;
         return (
-          <button key={p.id} type="button" aria-pressed={i !== -1} className={`player-tile ${p.gender === 'M' ? 'male' : 'female'}${i !== -1 ? ' selected' : ''}${disabled ? ' disabled' : ''}`} onClick={() => pick(p.id)}>
+          <button key={p.id} type="button" aria-pressed={i !== -1} className={`player-tile ${p.gender === 'M' ? 'male' : 'female'}${i !== -1 ? ' selected' : ''}${disabled ? ' disabled' : ''}`} style={nameFit(p)} onClick={() => pick(p.id)}>
             <span className="tile-games">{p.totalGames}경기</span>
             {i !== -1 && <span className="tile-slot">✓</span>}
             <span className="tile-name">{p.name} <span className="tile-level">/ {p.level}</span><GuestTag player={p} /></span>

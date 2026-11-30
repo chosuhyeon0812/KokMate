@@ -16,21 +16,14 @@ export default function Home() {
   const openAttendance = () => openModal(<AttendanceModal />, { wide: true });
   const saveStale = () => { if (actions.endStaleSession()) toast(`${actions.staleSessionLabel(state)} 모임 기록을 저장했어요.`); };
 
+  // 진행 중인 경기가 남아 있으면 모임을 종료할 수 없다. (친 경기인지 아닌지 앱이 알 수 없어서, 먼저 종료하거나 취소하게 한다)
+  const liveCourts = state.games.filter(g => g.status === 'progress').map(g => g.court).sort((a, b) => a - b);
   const endSession = async () => {
-    const doneCount = actions.sessionDoneGames(state).length;
-    // 아직 진행 중인 경기는 결과가 없어 저장되지 않으므로, 지워진다는 걸 미리 알려준다.
-    const liveCourts = state.games.filter(g => g.status === 'progress').map(g => g.court).sort((a, b) => a - b);
-    const liveNote = liveCourts.length ? `${liveCourts.join(', ')}번 코트에서 아직 경기 중이에요. 이대로 종료하면 그 경기는 기록되지 않고 사라져요. (남기려면 취소하고 먼저 경기 종료를 눌러 주세요)\n\n` : '';
-    if (doneCount === 0) {
-      if (!liveCourts.length) { warn('저장할 경기 기록이 없어요.'); return; }
-      if (!(await ask(`${liveNote}끝난 경기가 없어 저장할 기록은 없어요. 진행 중인 경기를 지우고 모임을 초기화할까요?`, { title: '모임 초기화', ok: '초기화', danger: true }))) return;
-      actions.resetToday({ endOfSession: true });
-      toast('모임을 초기화했어요.');
-      return;
-    }
+    if (liveCourts.length) { warn(`${liveCourts.join(', ')}번 코트가 아직 경기 중이에요. 먼저 경기를 종료하거나 취소한 뒤 모임을 종료해 주세요.`); return; }
+    if (actions.sessionDoneGames(state).length === 0) { warn('저장할 경기 기록이 없어요.'); return; }
     const guests = state.players.filter(isGuest).map(p => p.name);
     const rosterNote = guests.length ? `회원 명단은 그대로이고, 게스트 ${guests.length}명(${guests.join(', ')})만 명단에서 빠져요.` : '회원 명단은 그대로예요.';
-    if (!(await ask(`${liveNote}오늘 기록이 "기록" 화면의 지난 모임 목록에 저장되고, 경기 기록, 경기 수, 콕 제출, 오늘 참석자, 추가한 코트가 초기화돼요. ${rosterNote}`, { title: '모임을 종료할까요?', ok: '모임 종료' }))) return;
+    if (!(await ask(`오늘 기록이 "기록" 화면의 지난 모임 목록에 저장되고, 경기 기록, 경기 수, 콕 제출, 오늘 참석자, 추가한 코트가 초기화돼요. ${rosterNote}`, { title: '모임을 종료할까요?', ok: '모임 종료' }))) return;
     actions.endSession();
     toast('모임 기록을 저장했어요.');
   };
@@ -40,7 +33,7 @@ export default function Home() {
       <div className="card">
         <div className="section-row">
           <h2 className="mb0">오늘 모임</h2>
-          <button type="button" className="quiet-pill" onClick={endSession}>모임 종료</button>
+          <button type="button" className={`quiet-pill${liveCourts.length ? ' blocked' : ''}`} aria-disabled={liveCourts.length > 0} onClick={endSession}>모임 종료</button>
         </div>
         {stale && (
           <EmptyHint style={{ borderColor: 'var(--danger)', background: 'var(--danger-pale)', color: 'var(--danger)', marginBottom: 10 }}>

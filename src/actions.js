@@ -225,9 +225,9 @@ export function resetShuttles() {
 
 /* ---------- 모임 / 기록 ---------- */
 
-// endOfSession: 모임 자체를 끝내는 경우(모임 초기화)면 참석자와 코트도 푼다. 통계 탭의 '오늘 기록 초기화'는 참석자를 그대로 둔다.
-export function resetToday({ endOfSession = false } = {}) {
-  update(d => { clearSessionData(d); if (endOfSession) clearForNextSession(d); });
+// 오늘 기록 초기화. 참석자와 코트는 그대로 둔다.
+export function resetToday() {
+  update(clearSessionData);
 }
 
 // 이번 모임에서 끝난 경기. "모임 종료" 전까지의 경기가 전부 이번 모임이라 날짜로 거르지 않는다.

@@ -4,7 +4,7 @@ import { useUI } from '../ui';
 import * as actions from '../actions';
 import { activeGameOnCourt, availablePlayers, fairnessCompare, waitLabel, LONG_REST_MS } from '../lib/selectors';
 import { MAX_WAITING } from '../lib/utils';
-import { LiveCourtCard, WaitingCard, EmptyHint, GuestTag, InfoTip } from '../components/cards';
+import { LiveCourtCard, WaitingCard, EmptyHint, GuestTag, InfoTip, nameFit } from '../components/cards';
 import PlayerPicker from '../modals/PlayerPicker';
 
 export default function Courts() {
@@ -116,7 +116,7 @@ function Bench() {
             {bench.map(p => {
               const long = p.restSince && Date.now() - p.restSince >= LONG_REST_MS;
               return (
-                <button type="button" key={p.id} className={`bench-chip ${p.gender === 'M' ? 'male' : 'female'}`} title="눌러서 휴식으로 빼기" onClick={() => rest(p)}>
+                <button type="button" key={p.id} className={`bench-chip ${p.gender === 'M' ? 'male' : 'female'}`} style={nameFit(p)} title="눌러서 휴식으로 빼기" onClick={() => rest(p)}>
                   <span className="bench-games">{p.totalGames}경기</span>
                   <span className="bench-name">{p.name} <span className="bench-level">/ {p.level}</span><GuestTag player={p} /></span>
                   <span className={`bench-wait${long ? ' rest-long' : ''}`}>{waitLabel(p)}</span>
@@ -133,7 +133,7 @@ function Bench() {
           <h2 className="bench-resting-title">휴식 <span className="h2-sub">{resting}명 · 누르면 복귀</span></h2>
           {resting > 0 && <div className="bench">
             {restingPlayers.map(p => (
-              <button type="button" key={p.id} className={`bench-chip resting ${p.gender === 'M' ? 'male' : 'female'}`} title="눌러서 휴식 끝내기"
+              <button type="button" key={p.id} className={`bench-chip resting ${p.gender === 'M' ? 'male' : 'female'}`} style={nameFit(p)} title="눌러서 휴식 끝내기"
                 onClick={() => { actions.toggleRest(p.id); toast(`${p.name}님 휴식을 끝냈어요.`); }}>
                 <span className="bench-games">{p.totalGames}경기</span>
                 <span className="bench-name">{p.name} <span className="bench-level">/ {p.level}</span><GuestTag player={p} /></span>

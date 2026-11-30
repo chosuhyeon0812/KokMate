@@ -13,6 +13,11 @@ import { playerName, playerById, playingPlayerIds, activeGameOnCourt, waitingDur
 import { useEndGame } from '../modals/EndGameModal';
 import PlayerPicker from '../modals/PlayerPicker';
 
+// 사람 카드 이름이 칸보다 길면 글자를 줄여 한 줄에 맞추려고, 이름 줄의 대략적인 길이(글자 수)를 CSS에 넘긴다. (이름 + ' / C' + 게스트 G)
+export function nameFit(player) {
+  return { '--name-len': player.name.length + 2 + (isGuest(player) ? 1.4 : 0) };
+}
+
 // 남자는 파랑, 여자는 분홍 박스로 이름을 보여준다. (성별 글자 대신 색으로 구분)
 // meta를 켜면 왼쪽 위 모서리에 경기 수, 이름 밑에 쉰 시간(경기 중이면 '경기 중')을 보여준다.
 // live는 진행 중인 코트처럼 다 같이 경기 중인 게 당연한 곳이라 '경기 중'을 생략한다.
@@ -24,7 +29,7 @@ export function NameChips({ ids, label, meta = false, live = false }) {
     const isPlaying = playing.has(id);
     const long = !isPlaying && p && p.restSince && Date.now() - p.restSince >= LONG_REST_MS;
     return (
-      <span key={id} className={`name-chip ${p?.gender === 'M' ? 'male' : 'female'}${meta && p ? ' with-meta' : ''}`}>
+      <span key={id} className={`name-chip ${p?.gender === 'M' ? 'male' : 'female'}${meta && p ? ' with-meta' : ''}`} style={p && nameFit(p)}>
         {meta && p && <span className="chip-games">{p.totalGames}경기</span>}
         <span className="chip-name">{label(id)}{p && <span className="chip-level"> / {p.level}</span>}{p && <GuestTag player={p} />}</span>
         {meta && p && !live && (isPlaying

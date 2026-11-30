@@ -1,6 +1,6 @@
 // 모임 종료 / 깜빡했을 때 다음 날 저장
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
-import { endSession, endStaleSession, isSessionStale, resetToday } from '../src/actions';
+import { endSession, endStaleSession, isSessionStale } from '../src/actions';
 import { setup, getState, player, game, MIN } from './helpers';
 
 const HOUR = 60 * MIN;
@@ -56,13 +56,6 @@ describe('모임 종료', () => {
     expect(st.players.map(p => p.name)).not.toContain('홍길동');
     expect(st.players).toHaveLength(4); // 회원 4명은 그대로 (안 온 사람 포함)
     expect(st.sessionHistory[0].participants.map(p => p.name)).toContain('홍길동');
-  });
-
-  test('끝난 경기 없이 "모임 초기화"해도 게스트와 코트는 비워진다', () => {
-    setup({ players: [player('a', '김민수'), player('g', '홍길동', { role: 'guest' })] });
-    resetToday({ endOfSession: true });
-    expect(getState().players.map(p => p.name)).toEqual(['김민수']);
-    expect(getState().settings.courts).toEqual([]);
   });
 });
 

@@ -1024,7 +1024,11 @@ button.menu-team{border:0;font-family:inherit;cursor:pointer}
 .rank-table td{white-space:nowrap}
 @media (max-width:640px){
   .rank-table th,.rank-table td{padding-left:4px;padding-right:4px}
-  .rank-table th{font-size:.88rem}
-  .rank-table .rank-name{font-size:1.08rem}
+  /* 글자를 "아주 크게" 해도 표가 화면 밖으로 안 나가게, 표 글자는 화면 폭만큼까지만 커진다 */
+  .rank-table{font-size:min(1rem,3.9vw)}
+  .rank-table td{font-size:1em}
+  .rank-table th{font-size:.88em}
+  .rank-table .rank-cell{font-size:1.15em}
+  .rank-table .rank-name{font-size:1.08em}
   .rank-table .gender-dot{margin-right:5px}
 }

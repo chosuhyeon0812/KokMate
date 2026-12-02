@@ -16,6 +16,8 @@ if (sentryOn) {
   Sentry.init({
     dsn: SENTRY_DSN,
     sendDefaultPii: false,
+    // 아이폰 앱 안 브라우저에서 인터넷이 잠깐 끊기면 오프라인용 파일(service-worker.js)을 못 받는다. 앱 사용엔 지장 없어서 알리지 않는다.
+    ignoreErrors: [/service-worker\.js load failed/],
     beforeSend(event) {
       if (event.request) event.request.url = stripQuery(event.request.url);
       return event;

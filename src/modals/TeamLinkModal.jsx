@@ -52,7 +52,7 @@ export default function TeamLinkModal({ linkId }) {
 
   return (
     <>
-      <h3>{link ? '링크 수정' : '링크 추가'}</h3>
+      <h3 className="strong-title">{link ? '링크 수정' : '링크 추가'}</h3>
       <div className="form-grid">
         <label>이름
           <input type="text" value={title} onChange={e => setTitle(e.target.value)} maxLength={20} placeholder="예: 오픈채팅방, 당근 모임" autoFocus={!link} />

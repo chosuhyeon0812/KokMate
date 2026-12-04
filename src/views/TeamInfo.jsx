@@ -6,7 +6,7 @@ import TeamCard from '../components/TeamCard';
 import { EmptyHint } from '../components/cards';
 import TeamLinkModal, { linkIcon } from '../modals/TeamLinkModal';
 import TeamMeetingModal from '../modals/TeamMeetingModal';
-import { meetingTimes, meetingTimeLabel } from '../actions';
+import { meetingTimes, meetingDayLabel, meetingClockRange } from '../actions';
 
 // 회원들이 제일 많이 볼 것이라 맨 위. 장소를 누르면 카카오맵에서 찾아준다.
 function TeamMeeting() {
@@ -24,20 +24,30 @@ function TeamMeeting() {
       </div>
       {empty ? <EmptyHint>주로 모이는 시간, 장소, 회비 같은 걸 적어 두세요.</EmptyHint> : (
         <>
-          {times.map((t, i) => (
-            <div key={i} className="team-info-row">
-              <span className="team-info-label">{i === 0 ? '시간' : ''}</span>
-              <strong className="team-info-value wrap">{meetingTimeLabel(t)}</strong>
+          {/* 시간 · 장소 · 메모를 칸마다 제목을 달아서 한눈에 */}
+          {times.length > 0 && (
+            <div className="meet-block">
+              <div className="meet-head">시간</div>
+              {times.map((t, i) => (
+                <div key={i} className="meet-time">
+                  <span className="meet-day">{meetingDayLabel(t)}</span>
+                  <span className="meet-clock">{meetingClockRange(t)}</span>
+                </div>
+              ))}
             </div>
-          ))}
+          )}
           {m.place && (
-            <a className="team-info-row clickable" href={`https://map.kakao.com/?q=${encodeURIComponent(m.place)}`} target="_blank" rel="noopener noreferrer">
-              <span className="team-info-label">장소</span>
-              <strong className="team-info-value wrap">{m.place}</strong>
-              <span className="team-info-more">지도 ›</span>
+            <a className="meet-block clickable" href={`https://map.kakao.com/?q=${encodeURIComponent(m.place)}`} target="_blank" rel="noopener noreferrer">
+              <div className="meet-head">장소<span className="meet-more">지도 ›</span></div>
+              <div className="meet-value">{m.place}</div>
             </a>
           )}
-          {m.note && <p className="team-meeting-note">{m.note}</p>}
+          {m.note && (
+            <div className="meet-block">
+              <div className="meet-head">메모</div>
+              <div className="meet-note">{m.note}</div>
+            </div>
+          )}
         </>
       )}
     </div>

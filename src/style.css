@@ -1044,13 +1044,30 @@ button.menu-team{border:0;font-family:inherit;cursor:pointer}
 /* 팀 정보 화면: 모임 안내 (시간·장소는 길어도 줄바꿈해서 다 보이게) */
 .team-info-value.wrap{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
 a.team-info-row{text-decoration:none}
-.team-meeting-note{margin:4px 0 0;padding:12px 14px;border-radius:12px;background:#f7faf8;white-space:pre-line;line-height:1.6;color:var(--text);font-size:1rem}
 /* 모임 안내 창: 시간 여러 칸 */
-.meeting-times{display:flex;flex-direction:column;gap:8px}
+.meeting-times{position:relative;display:flex;flex-direction:column;gap:8px}
 .meeting-times-label{font-size:.95rem;font-weight:700;color:var(--text)}
 .meeting-time-row{display:flex;gap:6px;align-items:center}
 .meeting-time-row select{flex:1;min-width:0;padding-left:8px;padding-right:4px}
 .meeting-time-row select:first-child{flex:0 0 4.6em}
 .meeting-time-dash{flex:none;color:var(--muted);font-weight:800}
+.meeting-time-row{position:relative;border-radius:10px;transition:background-color .15s ease, box-shadow .15s ease}
+.meeting-time-row.dragging{z-index:1;background:var(--primary-pale);box-shadow:0 6px 18px rgba(0,0,0,.16)}
+.meeting-time-handle{flex:none;width:28px;height:40px;display:grid;place-items:center;color:var(--muted);font-size:1.4rem;font-weight:800;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.meeting-time-row.dragging .meeting-time-handle{cursor:grabbing;color:var(--primary-dark)}
 .meeting-time-del{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid #cfd8d3;background:#fff;color:var(--muted);font:inherit;font-weight:800;cursor:pointer}
-.meeting-times .btn{align-self:flex-start}
+.meeting-time-add{align-self:flex-start;padding:6px 2px;border:0;background:none;color:var(--muted);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+.meeting-time-add:hover{color:var(--primary-dark)}
+/* 팀 정보 창(모임 안내 · 링크) 제목은 진한 검정으로 */
+.modal-box h3.strong-title{color:var(--text);font-weight:900}
+/* 팀 정보: 모임 안내 칸 (시간 · 장소 · 메모) */
+.meet-block{display:block;background:var(--primary-pale);border:1.5px solid transparent;border-radius:14px;padding:12px 14px;margin-bottom:10px;color:inherit;text-decoration:none}
+.meet-block.clickable{cursor:pointer;transition:border-color .2s ease}
+.meet-block.clickable:hover{border-color:var(--primary-light)}
+.meet-head{display:flex;align-items:center;gap:6px;font-size:1.02rem;font-weight:900;color:#0a3d24;letter-spacing:.12em;margin-bottom:8px}
+.meet-more{margin-left:auto;font-size:.9rem;font-weight:800;letter-spacing:0}
+.meet-time{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed #cfe5d6}
+.meet-head + .meet-time{border-top:0;padding-top:0}
+.meet-day{flex:none;min-width:4.2em;padding:4px 10px;border-radius:999px;background:#fff;color:var(--primary-dark);font-size:.95rem;font-weight:900;text-align:center}
+.meet-clock,.meet-value{font-size:1.15rem;font-weight:800;color:var(--text);word-break:keep-all;overflow-wrap:anywhere}
+.meet-note{white-space:pre-line;line-height:1.6;font-size:1rem;color:var(--text)}

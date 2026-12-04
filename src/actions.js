@@ -367,8 +367,15 @@ export function clockLabel(hhmm) {
   return h < 12 ? `오전 ${h}시${half}` : `오후 ${h - 12}시${half}`;
 }
 
-// {day:'수', start:'19:00', end:'22:00'} → "매주 수요일 · 오후 7시 ~ 오후 10시"
-export function meetingTimeLabel(t) {
-  const day = t.day.length === 1 ? `매주 ${t.day}요일` : t.day;
-  return `${day} · ${clockLabel(t.start)} ~ ${clockLabel(t.end)}`;
+// '수' → "수요일", '평일' → "평일"
+export function meetingDayLabel(t) {
+  return t.day.length === 1 ? `${t.day}요일` : t.day;
+}
+
+// "오후 7시 ~ 10시": 앞뒤가 같은 오전·오후면 뒤쪽은 뺀다
+export function meetingClockRange(t) {
+  const a = clockLabel(t.start);
+  const b = clockLabel(t.end);
+  const pa = a.split(' ')[0];
+  return b.startsWith(pa + ' ') ? `${a} ~ ${b.slice(pa.length + 1)}` : `${a} ~ ${b}`;
 }

@@ -340,3 +340,35 @@ export function saveTeamLink(id, { title, url }) {
 export function deleteTeamLink(id) {
   update(d => { d.teamLinks = (d.teamLinks || []).filter(l => l.id !== id); });
 }
+
+// 모임 안내 (주로 모이는 시간·장소·메모): 팀 데이터에 같이 저장해서 팀원 폰 모두에 보인다.
+export function saveTeamMeeting({ times, place, note }) {
+  update(d => { d.teamMeeting = { times, place, note }; });
+}
+
+// 모이는 시간 목록 [{day, start, end}]
+export function meetingTimes(m) {
+  return (m && Array.isArray(m.times)) ? m.times.filter(t => t && t.day) : [];
+}
+
+// 고르는 칸(스크롤)에 나오는 요일과 30분 단위 시각
+export const MEETING_DAYS = ['월', '화', '수', '목', '금', '토', '일', '평일', '주말', '매일'];
+export const MEETING_CLOCKS = Array.from({ length: 39 }, (_, i) => {
+  const min = 5 * 60 + i * 30; // 오전 5시 ~ 밤 12시
+  return `${String(Math.floor(min / 60)).padStart(2, '0')}:${min % 60 ? '30' : '00'}`;
+});
+
+// "19:30" → "오후 7시 30분", "24:00" → "밤 12시"
+export function clockLabel(hhmm) {
+  const [h, m] = hhmm.split(':').map(Number);
+  const half = m ? ' 30분' : '';
+  if (h === 0 || h === 24) return `밤 12시${half}`;
+  if (h === 12) return `낮 12시${half}`;
+  return h < 12 ? `오전 ${h}시${half}` : `오후 ${h - 12}시${half}`;
+}
+
+// {day:'수', start:'19:00', end:'22:00'} → "매주 수요일 · 오후 7시 ~ 오후 10시"
+export function meetingTimeLabel(t) {
+  const day = t.day.length === 1 ? `매주 ${t.day}요일` : t.day;
+  return `${day} · ${clockLabel(t.start)} ~ ${clockLabel(t.end)}`;
+}

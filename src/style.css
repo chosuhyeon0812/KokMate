@@ -1041,4 +1041,16 @@ button.menu-team{border:0;font-family:inherit;cursor:pointer}
 .team-link-title{flex:1;min-width:0;font-size:1.1rem;font-weight:800;color:var(--primary-dark);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .team-link-go{flex:none;font-size:1.2rem;font-weight:800;color:var(--primary-dark)}
 .team-link-edit{flex:none;align-self:stretch;padding:0 12px;border:1.5px solid #cfd8d3;border-radius:12px;background:#fff;color:var(--muted);font:inherit;font-size:.88rem;font-weight:800;cursor:pointer}
-.team-link + .btn{margin-top:4px}
+/* 팀 정보 화면: 모임 안내 (시간·장소는 길어도 줄바꿈해서 다 보이게) */
+.team-info-value.wrap{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+a.team-info-row{text-decoration:none}
+.team-meeting-note{margin:4px 0 0;padding:12px 14px;border-radius:12px;background:#f7faf8;white-space:pre-line;line-height:1.6;color:var(--text);font-size:1rem}
+/* 모임 안내 창: 시간 여러 칸 */
+.meeting-times{display:flex;flex-direction:column;gap:8px}
+.meeting-times-label{font-size:.95rem;font-weight:700;color:var(--text)}
+.meeting-time-row{display:flex;gap:6px;align-items:center}
+.meeting-time-row select{flex:1;min-width:0;padding-left:8px;padding-right:4px}
+.meeting-time-row select:first-child{flex:0 0 4.6em}
+.meeting-time-dash{flex:none;color:var(--muted);font-weight:800}
+.meeting-time-del{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid #cfd8d3;background:#fff;color:var(--muted);font:inherit;font-weight:800;cursor:pointer}
+.meeting-times .btn{align-self:flex-start}

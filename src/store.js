@@ -11,6 +11,7 @@ function defaultState() {
     sessionHistory: [], // [{id, date, endedAt, totalGames, usedCourts, participants:[{id,name,gender,level,totalGames,wins,losses,attend}], memos:[...]}]
     formerNames: {}, // {id: 이름} - 이번 모임 중에 삭제한 참가자. 오늘 경기 기록에 이름을 계속 보여주려고 둔다.
     teamLinks: [], // [{id, title, url}] - 팀 정보 화면의 오픈채팅·당근 모임 같은 링크
+    teamMeeting: { times: [], place: '', note: '' }, // 팀 정보 화면의 모임 안내. times: [{day: '수', start: '19:00', end: '22:00'}]
   };
 }
 

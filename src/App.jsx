@@ -7,6 +7,7 @@ import Shuttles from './views/Shuttles';
 import Records from './views/Records';
 import Help from './views/Help';
 import Settings from './views/Settings';
+import TeamInfo from './views/TeamInfo';
 import Welcome from './views/Welcome';
 import { isFreshDevice, getState } from './store';
 import { isSessionStale, endStaleSession, staleSessionLabel, liveCourts } from './actions';
@@ -25,6 +26,7 @@ const VIEWS = [
   { key: 'players', title: '회원', icon: 'players', View: Players },
   { key: 'help', title: '사용법', View: Help },
   { key: 'settings', title: '설정', View: Settings },
+  { key: 'team', title: '팀 정보', View: TeamInfo },
 ];
 const NAV_VIEWS = VIEWS.filter(t => t.icon);
 const viewIndex = key => VIEWS.findIndex(t => t.key === key);

@@ -10,6 +10,7 @@ function defaultState() {
     waitingMatches: [], // [{id, teamA:[ids], teamB:[ids], gameType}] - 코트 미배정, 다음 경기 대기용
     sessionHistory: [], // [{id, date, endedAt, totalGames, usedCourts, participants:[{id,name,gender,level,totalGames,wins,losses,attend}], memos:[...]}]
     formerNames: {}, // {id: 이름} - 이번 모임 중에 삭제한 참가자. 오늘 경기 기록에 이름을 계속 보여주려고 둔다.
+    teamLinks: [], // [{id, title, url}] - 팀 정보 화면의 오픈채팅·당근 모임 같은 링크
   };
 }
 

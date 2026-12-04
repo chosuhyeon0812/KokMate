@@ -3,8 +3,7 @@ import { useRef, useState } from 'react';
 import { useAppState, getState, replaceState, update } from '../store';
 import { useUI } from '../ui';
 import { todayStr, timeStr, dateLabel, sortByName, roleLabel, roleOf } from '../lib/utils';
-import { syncEnabled, useSync } from '../lib/sync';
-import TeamCard from '../components/TeamCard';
+import { useSync } from '../lib/sync';
 
 const BACKUP_APP = 'badminton-matcher';
 
@@ -114,7 +113,6 @@ export default function Backup() {
   const s = pending?.state;
   return (
     <>
-      {syncEnabled && <TeamCard />}
       <div className="card">
         <h2>백업 파일 만들기</h2>
         <p className="muted backup-desc">회원 명단, 오늘 경기, 지난 모임 기록, 콕 기록이 모두 파일 하나에 담겨요. 휴대폰을 바꾸거나 브라우저 기록을 지우기 전, 다른 운영진에게 넘길 때 써주세요.</p>

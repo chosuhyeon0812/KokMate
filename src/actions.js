@@ -326,3 +326,17 @@ export function toggleSessionAttend(sessionId, index) {
 export function deleteSessionRecord(id) {
   update(d => { d.sessionHistory = d.sessionHistory.filter(s => s.id !== id); });
 }
+
+// 팀 링크 (오픈채팅·당근 모임 등): 팀 데이터에 같이 저장해서 팀원 폰 모두에 보인다.
+export function saveTeamLink(id, { title, url }) {
+  update(d => {
+    if (!d.teamLinks) d.teamLinks = [];
+    const link = id && d.teamLinks.find(l => l.id === id);
+    if (link) Object.assign(link, { title, url });
+    else d.teamLinks.push({ id: uid('l'), title, url });
+  });
+}
+
+export function deleteTeamLink(id) {
+  update(d => { d.teamLinks = (d.teamLinks || []).filter(l => l.id !== id); });
+}

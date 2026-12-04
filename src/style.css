@@ -1032,3 +1032,13 @@ button.menu-team{border:0;font-family:inherit;cursor:pointer}
   .rank-table .rank-name{font-size:1.08em}
   .rank-table .gender-dot{margin-right:5px}
 }
+
+/* 팀 정보 화면: 팀 링크 줄 (누르면 새 창으로 열림, 오른쪽 '수정') */
+.team-link{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.team-link-open{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:var(--primary-pale);border:1.5px solid transparent;border-radius:12px;padding:12px 14px;color:inherit;text-decoration:none;transition:border-color .2s ease}
+.team-link-open:hover{border-color:var(--primary-light)}
+.team-link-ico{flex:none;font-size:1.3rem}
+.team-link-title{flex:1;min-width:0;font-size:1.1rem;font-weight:800;color:var(--primary-dark);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team-link-go{flex:none;font-size:1.2rem;font-weight:800;color:var(--primary-dark)}
+.team-link-edit{flex:none;align-self:stretch;padding:0 12px;border:1.5px solid #cfd8d3;border-radius:12px;background:#fff;color:var(--muted);font:inherit;font-size:.88rem;font-weight:800;cursor:pointer}
+.team-link + .btn{margin-top:4px}

@@ -60,6 +60,7 @@ export default function Menu() {
         </div>
         {/* 예전 위쪽 초록 머리줄에 있던 버튼들 */}
         <div className="menu-actions">
+          <button type="button" className="round-btn" title="팀 정보" aria-label="팀 정보" onClick={() => switchView('team')}><Icon name="team" size={20} /></button>
           <button type="button" className="round-btn" title="설정" aria-label="설정" onClick={() => switchView('settings')}><Icon name="settings" size={20} /></button>
           <button type="button" className="round-btn" title="사용법" aria-label="사용법" onClick={() => switchView('help')}>?</button>
         </div>

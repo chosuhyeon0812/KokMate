@@ -54,29 +54,25 @@ function TeamMeeting() {
   );
 }
 
+// 링크 줄을 누르면 새 창으로 열린다. 고치는 건 제목 옆 버튼(없으면 "추가", 있으면 "수정") 한 곳에서.
 function TeamLinks() {
   const state = useAppState();
   const { openModal } = useUI();
   const links = state.teamLinks || [];
-  const edit = id => openModal(<TeamLinkModal linkId={id} />);
 
   return (
     <div className="card">
       <div className="section-row">
         <h2 className="mb0">팀 링크</h2>
-        <button type="button" className="quiet-pill" onClick={() => edit(null)}>추가</button>
+        <button type="button" className="quiet-pill" onClick={() => openModal(<TeamLinkModal />)}>{links.length ? '수정' : '추가'}</button>
       </div>
       {links.length === 0 && <EmptyHint>오픈채팅방, 당근 모임처럼 팀원이 자주 들어가는 곳을 넣어 두세요.</EmptyHint>}
       {links.map(l => (
-        <div key={l.id} className="team-link">
-          {/* 누르면 새 창으로 열린다 */}
-          <a className="team-link-open" href={l.url} target="_blank" rel="noopener noreferrer">
-            <span className="team-link-ico" aria-hidden="true">{linkIcon(l.url)}</span>
-            <strong className="team-link-title">{l.title}</strong>
-            <span className="team-link-go" aria-hidden="true">›</span>
-          </a>
-          <button type="button" className="team-link-edit" onClick={() => edit(l.id)}>수정</button>
-        </div>
+        <a key={l.id} className="team-link-open" href={l.url} target="_blank" rel="noopener noreferrer">
+          <span className="team-link-ico" aria-hidden="true">{linkIcon(l.url)}</span>
+          <strong className="team-link-title">{l.title}</strong>
+          <span className="team-link-go" aria-hidden="true">›</span>
+        </a>
       ))}
     </div>
   );

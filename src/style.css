@@ -1034,13 +1034,11 @@ button.menu-team{border:0;font-family:inherit;cursor:pointer}
 }
 
 /* 팀 정보 화면: 팀 링크 줄 (누르면 새 창으로 열림, 오른쪽 '수정') */
-.team-link{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.team-link-open{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:var(--primary-pale);border:1.5px solid transparent;border-radius:12px;padding:12px 14px;color:inherit;text-decoration:none;transition:border-color .2s ease}
+.team-link-open{display:flex;margin-bottom:8px;align-items:center;gap:12px;background:var(--primary-pale);border:1.5px solid transparent;border-radius:12px;padding:12px 14px;color:inherit;text-decoration:none;transition:border-color .2s ease}
 .team-link-open:hover{border-color:var(--primary-light)}
 .team-link-ico{flex:none;font-size:1.3rem}
 .team-link-title{flex:1;min-width:0;font-size:1.1rem;font-weight:800;color:var(--primary-dark);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .team-link-go{flex:none;font-size:1.2rem;font-weight:800;color:var(--primary-dark)}
-.team-link-edit{flex:none;align-self:stretch;padding:0 12px;border:1.5px solid #cfd8d3;border-radius:12px;background:#fff;color:var(--muted);font:inherit;font-size:.88rem;font-weight:800;cursor:pointer}
 /* 팀 정보 화면: 모임 안내 (시간·장소는 길어도 줄바꿈해서 다 보이게) */
 .team-info-value.wrap{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
 a.team-info-row{text-decoration:none}
@@ -1051,10 +1049,10 @@ a.team-info-row{text-decoration:none}
 .meeting-time-row select{flex:1;min-width:0;padding-left:8px;padding-right:4px}
 .meeting-time-row select:first-child{flex:0 0 4.6em}
 .meeting-time-dash{flex:none;color:var(--muted);font-weight:800}
-.meeting-time-row{position:relative;border-radius:10px;transition:background-color .15s ease, box-shadow .15s ease}
-.meeting-time-row.dragging{z-index:1;background:var(--primary-pale);box-shadow:0 6px 18px rgba(0,0,0,.16)}
+.meeting-time-row,.link-edit-row{position:relative;border-radius:10px;transition:background-color .15s ease, box-shadow .15s ease}
+.meeting-time-row.dragging,.link-edit-row.dragging{z-index:1;background:var(--primary-pale);box-shadow:0 6px 18px rgba(0,0,0,.16)}
 .meeting-time-handle{flex:none;width:28px;height:40px;display:grid;place-items:center;color:var(--muted);font-size:1.4rem;font-weight:800;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-.meeting-time-row.dragging .meeting-time-handle{cursor:grabbing;color:var(--primary-dark)}
+.meeting-time-row.dragging .meeting-time-handle,.link-edit-row.dragging .meeting-time-handle{cursor:grabbing;color:var(--primary-dark)}
 .meeting-time-del{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid #cfd8d3;background:#fff;color:var(--muted);font:inherit;font-weight:800;cursor:pointer}
 .meeting-time-add{align-self:flex-start;padding:6px 2px;border:0;background:none;color:var(--muted);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
 .meeting-time-add:hover{color:var(--primary-dark)}
@@ -1071,3 +1069,9 @@ a.team-info-row{text-decoration:none}
 .meet-day{flex:none;min-width:4.2em;padding:4px 10px;border-radius:999px;background:#fff;color:var(--primary-dark);font-size:.95rem;font-weight:900;text-align:center}
 .meet-clock,.meet-value{font-size:1.15rem;font-weight:800;color:var(--text);word-break:keep-all;overflow-wrap:anywhere}
 .meet-note{white-space:pre-line;line-height:1.6;font-size:1rem;color:var(--text)}
+/* 팀 링크 고치기 창: 줄마다 이름 · 주소 두 칸 */
+.link-edit-list{position:relative;display:flex;flex-direction:column;gap:10px}
+.link-edit-row{display:flex;gap:6px;align-items:center}
+.link-edit-fields{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.link-edit-fields input{width:100%;box-sizing:border-box}
+.link-edit-list .meeting-time-add{align-self:flex-start}

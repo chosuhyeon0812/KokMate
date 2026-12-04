@@ -328,9 +328,15 @@ export function deleteSessionRecord(id) {
 }
 
 // 팀 링크 (오픈채팅·당근 모임 등): 팀 데이터에 같이 저장해서 팀원 폰 모두에 보인다.
-// 고치기 창에서 정한 목록(순서 포함)으로 통째로 바꾼다. 새 줄은 id를 새로 붙인다.
-export function saveTeamLinks(links) {
-  update(d => { d.teamLinks = links.map(l => ({ id: l.id || uid('l'), title: l.title, url: l.url })); });
+export function addTeamLink({ title, url }) {
+  update(d => {
+    if (!d.teamLinks) d.teamLinks = [];
+    d.teamLinks.push({ id: uid('l'), title, url });
+  });
+}
+
+export function deleteTeamLink(id) {
+  update(d => { d.teamLinks = (d.teamLinks || []).filter(l => l.id !== id); });
 }
 
 // 모임 안내 (주로 모이는 시간·장소·메모): 팀 데이터에 같이 저장해서 팀원 폰 모두에 보인다.

@@ -1,6 +1,7 @@
 // 모임 종료 / 깜빡했을 때 다음 날 저장
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
-import { endSession, endStaleSession, isSessionStale, clearSession, endGame } from '../src/actions';
+import { endSession, endStaleSession, isSessionStale, clearSession, endGame, savePlayer } from '../src/actions';
+import { attendDates } from '../src/lib/cumulative';
 import { setup, getState, player, game, MIN } from './helpers';
 
 const HOUR = 60 * MIN;
@@ -126,5 +127,15 @@ describe('모임 종료를 깜빡했을 때 (다음 날 저장)', () => {
     vi.setSystemTime(new Date(2026, 9, 23, 9, 0));
     endStaleSession();
     expect(getState().sessionHistory[0].date).toBe('2026-10-22');
+  });
+});
+
+describe('게스트였던 사람을 회원으로 등록', () => {
+  test('같은 이름·급수로 등록한 뒤 성을 붙여도 지난 기록이 따라온다', () => {
+    setup({ sessionHistory: [{ id: 's1', date: '2026-12-06', participants: [{ id: 'old', name: '길동', gender: 'M', level: 'C', totalGames: 3, attend: 1 }], memos: [] }] });
+    savePlayer(null, { name: '길동', gender: 'M', level: 'C', role: 'member' });
+    const id = getState().players[0].id;
+    savePlayer(id, { name: '홍길동', gender: 'M', level: 'C', role: 'member' });
+    expect(attendDates(getState(), id)).toEqual({ '2026-12-06': 1 });
   });
 });

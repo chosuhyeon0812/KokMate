@@ -2,6 +2,7 @@
 import { update, getState } from './store';
 import { uid, todayStr, isGuest } from './lib/utils';
 import { playerById, deriveGameType, SINGLES } from './lib/selectors';
+import { memberId } from './lib/cumulative';
 
 // 고르는 창의 칸(복식 4칸, 단식 2칸)에서 빈 칸을 빼고 둘로 나눈다. 모임 밖 사람(레슨자 등)을 끼워 치면 그만큼 적게 들어온다.
 function splitTeams(selection) {
@@ -173,10 +174,24 @@ export function deleteWaitingMatch(id) {
 
 /* ---------- 참가자 ---------- */
 
+// 지난 모임 기록 중 이 회원 것(이름·급수로 찾은 것 포함)에 회원 id를 박아둔다.
+// 게스트였다가 같은 이름으로 다시 등록한 사람이 나중에 성을 붙이거나 급수를 바꿔도 기록이 그대로 따라오게.
+function linkHistory(d, playerId) {
+  d.sessionHistory.forEach(s => s.participants.forEach(p => {
+    if (memberId(d, p) === playerId) p.id = playerId;
+  }));
+}
+
 export function savePlayer(id, fields) {
   update(d => {
-    if (id) Object.assign(playerById(d, id), fields);
-    else d.players.push({ id: uid('p'), ...fields, active: false, resting: false, totalGames: 0, wins: 0, losses: 0, shuttleDone: false, restSince: null });
+    if (id) {
+      linkHistory(d, id); // 이름을 바꾸기 전에 묶어둬야 바뀐 뒤에도 찾는다
+      Object.assign(playerById(d, id), fields);
+    } else {
+      const newId = uid('p');
+      d.players.push({ id: newId, ...fields, active: false, resting: false, totalGames: 0, wins: 0, losses: 0, shuttleDone: false, restSince: null });
+      linkHistory(d, newId);
+    }
   });
 }
 

@@ -43,6 +43,14 @@ export function addCourt(court) {
   update(d => { d.settings.courts = d.settings.courts.concat(court).sort((a, b) => a - b); });
 }
 
+// 출석 2회를 셀 수 있는 요일을 켜고 끈다. (0 = 일요일)
+export function toggleTwiceDay(day) {
+  update(d => {
+    const days = d.settings.twiceDays || [];
+    d.settings.twiceDays = days.includes(day) ? days.filter(x => x !== day) : days.concat(day).sort((a, b) => a - b);
+  });
+}
+
 // 비어 있는 코트만 뺄 수 있다. (경기 중인 코트 카드에는 빼기 버튼이 없음)
 export function removeCourt(court) {
   update(d => { d.settings.courts = d.settings.courts.filter(c => c !== court); });
@@ -168,7 +176,7 @@ export function deleteWaitingMatch(id) {
 export function savePlayer(id, fields) {
   update(d => {
     if (id) Object.assign(playerById(d, id), fields);
-    else d.players.push({ id: uid('p'), ...fields, active: true, resting: false, totalGames: 0, wins: 0, losses: 0, shuttleDone: false, restSince: Date.now() });
+    else d.players.push({ id: uid('p'), ...fields, active: false, resting: false, totalGames: 0, wins: 0, losses: 0, shuttleDone: false, restSince: null });
   });
 }
 
@@ -255,14 +263,14 @@ export function sessionDate(state) {
   return state.games.length ? state.games[0].date : null;
 }
 
-// 일요일은 1부(1시 ~ 3시 반)와 2부(4시 ~ 6시 반)가 이어서 열린다. 둘 다 친 사람은 출석 2회로 센다. (경기 시작 시각 기준, 4시 전에 시작한 경기는 1부)
+// 설정에서 고른 요일은 1부(1시 ~ 3시 반)와 2부(4시 ~ 6시 반)가 이어서 열린다. 둘 다 친 사람은 출석 2회로 센다. (경기 시작 시각 기준, 4시 전에 시작한 경기는 1부)
 const PART2_FROM = 16 * 60, PART2_TO = 18 * 60 + 30;
-function attendCount(games, id) {
+function attendCount(games, id, twiceDays) {
   let part1 = false, part2 = false;
   games.forEach(g => {
     if (!g.teamA.includes(id) && !g.teamB.includes(id)) return;
     const t = new Date(g.startTime);
-    if (t.getDay() !== 0) return;
+    if (!twiceDays.includes(t.getDay())) return;
     const min = t.getHours() * 60 + t.getMinutes();
     if (min < PART2_FROM) part1 = true;
     else if (min < PART2_TO) part2 = true;
@@ -278,7 +286,7 @@ function endSessionIn(d) {
     usedCourts: new Set(todaysGames.map(g => g.court)).size,
     participants: d.players
       .filter(p => p.totalGames > 0)
-      .map(p => ({ id: p.id, name: p.name, gender: p.gender, level: p.level, totalGames: p.totalGames, wins: p.wins, losses: p.losses, attend: attendCount(todaysGames, p.id) })),
+      .map(p => ({ id: p.id, name: p.name, gender: p.gender, level: p.level, totalGames: p.totalGames, wins: p.wins, losses: p.losses, attend: attendCount(todaysGames, p.id, d.settings.twiceDays || []) })),
     memos: todaysGames.filter(g => g.memo).map(g => `${g.court}번 코트 · ${g.memo}`),
   });
   clearSessionData(d);
@@ -315,7 +323,7 @@ export function endStaleSession() {
   return true;
 }
 
-// 지난 모임에서 한 사람의 출석을 1회 ↔ 2회로 바꾼다. (일요일 1 · 2부를 둘 다 쳤는데 자동으로 못 센 날 등)
+// 지난 모임에서 한 사람의 출석을 1회 ↔ 2회로 바꾼다. (1 · 2부를 둘 다 쳤는데 자동으로 못 센 날 등)
 export function toggleSessionAttend(sessionId, index) {
   update(d => {
     const p = d.sessionHistory.find(s => s.id === sessionId).participants[index];

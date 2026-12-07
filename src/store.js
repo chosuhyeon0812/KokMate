@@ -5,7 +5,7 @@ import { STORAGE_KEY } from './lib/utils';
 function defaultState() {
   return {
     players: [],
-    settings: { courts: [] }, // 오늘 쓰는 코트 번호들 (예: [3, 5, 6])
+    settings: { courts: [], twiceDays: [] }, // courts: 오늘 쓰는 코트 번호들 (예: [3, 5, 6]), twiceDays: 출석 2회를 셀 수 있는 요일 (0 = 일요일)
     games: [],
     waitingMatches: [], // [{id, teamA:[ids], teamB:[ids], gameType}] - 코트 미배정, 다음 경기 대기용
     sessionHistory: [], // [{id, date, endedAt, totalGames, usedCourts, participants:[{id,name,gender,level,totalGames,wins,losses,attend}], memos:[...]}]
@@ -32,6 +32,8 @@ function normalize(saved) {
   if (!Array.isArray(merged.settings.courts)) {
     merged.settings = { courts: Array.from({ length: merged.settings.courtCount || 0 }, (_, i) => i + 1) };
   }
+  // 설정이 생기기 전 데이터는 원래대로 일요일만 출석 2회 (새 팀은 빈 목록으로 시작)
+  if (!Array.isArray(merged.settings.twiceDays)) merged.settings.twiceDays = [0];
   // 기존 저장 데이터에는 restSince가 없을 수 있으므로, 대기 중인데 기록이 없으면 지금부터 카운트 시작
   merged.players.forEach(p => { if (p.active && !p.resting && !p.restSince) p.restSince = Date.now(); });
   return merged;

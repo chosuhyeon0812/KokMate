@@ -14,9 +14,11 @@ import { isSessionStale, endStaleSession, staleSessionLabel, liveCourts } from '
 import { syncEnabled, useSync, WELCOME_DONE_KEY, readInviteCode } from './lib/sync';
 import Splash from './components/Splash';
 import Icon from './components/Icons';
+import ScrollTop from './components/ScrollTop';
 
 // 홈 메뉴에서 각 화면으로 들어가고, 화면 맨 위 '‹ 홈'으로 돌아온다. (사용법은 홈의 ? 버튼)
 // 모임 중에는 매칭·셔틀콕·기록·회원을 자주 오가서, 안쪽 화면 맨 아래 탭 줄(icon 있는 것)로 홈을 거치지 않고 바로 옮긴다.
+// 탭 줄 맨 왼쪽은 '홈' 탭이라, 화면을 얼마나 내렸든 어느 안쪽 화면에서든 한 번에 홈으로 간다.
 const VIEWS = [
   { key: 'menu', View: Menu },
   // title: 화면 맨 위 이름 = 맨 아래 탭 줄 이름. 탭 줄은 이 순서대로.
@@ -153,8 +155,13 @@ export default function App() {
         )}
         <View />
       </main>
-      {NAV_VIEWS.some(t => t.key === view) && (
+      <ScrollTop aboveNav={view !== 'menu'} />
+      {view !== 'menu' && (
         <nav className="bottom-nav" aria-label="화면 바꾸기">
+          <button type="button" className="bottom-nav-btn" onClick={goHome}>
+            <span className="bottom-nav-ico"><Icon name="home" size={24} /></span>
+            홈
+          </button>
           {NAV_VIEWS.map(t => (
             <button type="button" key={t.key} className={`bottom-nav-btn${t.key === view ? ' active' : ''}`} aria-current={t.key === view ? 'page' : undefined} onClick={() => setView(t.key)}>
               <span className="bottom-nav-ico"><Icon name={t.icon} size={24} /></span>

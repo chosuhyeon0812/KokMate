@@ -843,6 +843,15 @@ main{padding-top:calc(18px + env(safe-area-inset-top))}
 main:has(~ .bottom-nav){padding-bottom:calc(110px + env(safe-area-inset-bottom));min-height:calc(100vh + 2px);min-height:calc(100lvh + 2px)}
 .bottom-nav ~ .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 
+/* 오른쪽 아래 '맨 위로' 버튼 (안쪽 화면에서는 아래 탭 줄 위로 띄운다) */
+.scroll-top{
+  position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:39;
+  width:46px;height:46px;border-radius:50%;border:none;padding:0 0 2px;
+  background:var(--primary);color:#fff;font:inherit;font-size:1.5rem;font-weight:900;line-height:1;
+  box-shadow:0 4px 14px rgba(8,40,22,.22);cursor:pointer;opacity:.92;-webkit-tap-highlight-color:transparent;
+}
+.scroll-top.above-nav{bottom:calc(88px + env(safe-area-inset-bottom))}
+
 /* 모임 밖 사람(레슨자 등) 자리: 노란 '외부' 칸 (경기 만들기 창 · 코트 카드 · 기록 공통) */
 .name-chip.outsider,.name-chip.outsider.with-meta,
 .player-grid:not(.attend-grid) .player-tile.outsider{background:#ffd95e;border:2.5px solid #e8b400}

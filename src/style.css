@@ -539,6 +539,15 @@ tr:last-child td{border-bottom:none}
 .cal-nav{width:40px;height:40px;border:none;border-radius:50%;background:var(--primary-pale);color:var(--primary-dark);font:inherit;font-size:1.5rem;font-weight:700;line-height:1;cursor:pointer}
 .cal-nav:hover,.cal-nav:focus-visible{background:var(--primary-pale-2)}
 .cal-nav:disabled{opacity:.3;cursor:default}
+/* 셔틀콕 탭 아래 지난 콕 비고 */
+.past-notes{margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.past-notes-title{display:flex;align-items:center;justify-content:space-between;font-size:1rem;font-weight:800;color:var(--primary-dark);cursor:pointer;list-style:none;padding:4px 0}
+.past-notes-title::-webkit-details-marker{display:none}
+.past-notes-title::after{content:"▾";color:var(--muted);transition:transform .25s}
+.past-notes[open] .past-notes-title::after{transform:rotate(180deg)}
+.past-notes[open] .past-notes-body{margin-top:8px;transform-origin:top center;animation:notesPop .42s cubic-bezier(.34,1.56,.64,1)}
+@keyframes notesPop{0%{opacity:0;transform:scale(.6) translateY(-10px)}60%{opacity:1}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.past-notes[open] .past-notes-body{animation:none}}
 /* 누적 기록 기간 이름 (2026년 10월 + 이번 달로 ↩) */
 .period-title{text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
 .period-back{border:none;background:none;padding:0;font:inherit;font-size:.8rem;font-weight:800;color:var(--muted);cursor:pointer;text-decoration:underline}

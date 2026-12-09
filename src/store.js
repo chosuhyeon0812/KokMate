@@ -8,7 +8,7 @@ function defaultState() {
     settings: { courts: [], twiceDays: [] }, // courts: 오늘 쓰는 코트 번호들 (예: [3, 5, 6]), twiceDays: 출석 2회를 셀 수 있는 요일 (0 = 일요일)
     games: [],
     waitingMatches: [], // [{id, teamA:[ids], teamB:[ids], gameType}] - 코트 미배정, 다음 경기 대기용
-    sessionHistory: [], // [{id, date, endedAt, totalGames, usedCourts, participants:[{id,name,gender,level,totalGames,wins,losses,attend}], memos:[...]}]
+    sessionHistory: [], // [{id, date, endedAt, totalGames, usedCourts, participants:[{id,name,gender,level,totalGames,wins,losses,attend}], memos:[...], shuttleNotes:[{name,note}]}]
     formerNames: {}, // {id: 이름} - 이번 모임 중에 삭제한 참가자. 오늘 경기 기록에 이름을 계속 보여주려고 둔다.
     teamLinks: [], // [{id, title, url}] - 팀 정보 화면의 오픈채팅·당근 모임 같은 링크
     teamMeeting: { times: [], place: '', note: '' }, // 팀 정보 화면의 모임 안내. times: [{day: '수', start: '19:00', end: '22:00'}]

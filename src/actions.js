@@ -303,6 +303,8 @@ function endSessionIn(d) {
       .filter(p => p.totalGames > 0)
       .map(p => ({ id: p.id, name: p.name, gender: p.gender, level: p.level, totalGames: p.totalGames, wins: p.wins, losses: p.losses, attend: attendCount(todaysGames, p.id, d.settings.twiceDays || []) })),
     memos: todaysGames.filter(g => g.memo).map(g => `${g.court}번 코트 · ${g.memo}`),
+    // 콕 비고는 적힌 사람만 남긴다. (셔틀콕 탭에서 지난 모임을 넘겨 볼 수 있게)
+    shuttleNotes: d.players.filter(p => (p.shuttleNote || '').trim()).map(p => ({ name: p.name, note: p.shuttleNote.trim() })),
   });
   clearSessionData(d);
   clearForNextSession(d);

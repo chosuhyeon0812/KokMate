@@ -1,7 +1,8 @@
+import { useState } from 'react';
 import { useAppState } from '../store';
 import { useUI } from '../ui';
 import * as actions from '../actions';
-import { sortByName } from '../lib/utils';
+import { sortByName, dateLabel } from '../lib/utils';
 import { EmptyHint, InfoTip } from '../components/cards';
 import PlayerFormModal from '../modals/PlayerFormModal';
 
@@ -53,6 +54,30 @@ export default function Shuttles() {
           </div>
         </>
       )}
+      <PastNotes history={state.sessionHistory} />
     </div>
+  );
+}
+
+// 지난 모임의 콕 비고. 비고가 있던 모임만 ‹ › 로 넘겨 본다. (모임 종료할 때 기록에 같이 저장됨)
+function PastNotes({ history }) {
+  const withNotes = [...history].filter(s => s.shuttleNotes?.length).sort((a, b) => b.date.localeCompare(a.date) || b.endedAt - a.endedAt);
+  const [index, setIndex] = useState(0);
+  if (!withNotes.length) return null;
+  const i = Math.min(index, withNotes.length - 1);
+  const s = withNotes[i];
+  return (
+    // 평소엔 접어 두고, 제목을 누르면 퐁 튀어나오게
+    <details className="past-notes">
+      <summary className="past-notes-title">지난 콕 비고</summary>
+      <div className="past-notes-body">
+        <div className="cal-head">
+          <button type="button" className="cal-nav" aria-label="이전 모임" disabled={i >= withNotes.length - 1} onClick={() => setIndex(i + 1)}>‹</button>
+          <div className="cal-title">{dateLabel(s.date)}</div>
+          <button type="button" className="cal-nav" aria-label="다음 모임" disabled={i === 0} onClick={() => setIndex(i - 1)}>›</button>
+        </div>
+        <div className="history-memo">{s.shuttleNotes.map((n, k) => <div key={k}>• <b>{n.name}</b> · {n.note}</div>)}</div>
+      </div>
+    </details>
   );
 }

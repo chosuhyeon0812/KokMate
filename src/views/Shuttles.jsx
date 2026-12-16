@@ -63,13 +63,15 @@ export default function Shuttles() {
 function PastNotes({ history }) {
   const withNotes = [...history].filter(s => s.shuttleNotes?.length).sort((a, b) => b.date.localeCompare(a.date) || b.endedAt - a.endedAt);
   const [index, setIndex] = useState(0);
-  if (!withNotes.length) return null;
   const i = Math.min(index, withNotes.length - 1);
   const s = withNotes[i];
   return (
-    // 평소엔 접어 두고, 제목을 누르면 퐁 튀어나오게
+    // 평소엔 접어 두고, 제목을 누르면 퐁 튀어나오게. 저장된 비고가 없어도 칸은 늘 보여서 어디서 보는지 알 수 있게 한다.
     <details className="past-notes">
       <summary className="past-notes-title">지난 콕 비고</summary>
+      {!s ? (
+        <div className="past-notes-body"><EmptyHint>아직 저장된 비고가 없어요. 비고를 적고 "모임 종료"를 누르면 여기 남아요.</EmptyHint></div>
+      ) : (
       <div className="past-notes-body">
         <div className="cal-head">
           <button type="button" className="cal-nav" aria-label="이전 모임" disabled={i >= withNotes.length - 1} onClick={() => setIndex(i + 1)}>‹</button>
@@ -78,6 +80,7 @@ function PastNotes({ history }) {
         </div>
         <div className="history-memo">{s.shuttleNotes.map((n, k) => <div key={k}>• <b>{n.name}</b> · {n.note}</div>)}</div>
       </div>
+      )}
     </details>
   );
 }

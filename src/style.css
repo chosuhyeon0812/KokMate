@@ -95,6 +95,23 @@ main{max-width:58rem;margin:0 auto;padding:18px 14px 60px}
 .welcome-card .team-form .row-actions .btn{width:auto;flex:1}
 .welcome-card .team-form input{width:100%;padding:13px 14px;font-size:1.05rem;margin-bottom:10px}
 .welcome-skip{margin-top:18px;border:none;background:none;font:inherit;font-size:.92rem;color:var(--muted);text-decoration:underline;cursor:pointer}
+/* 처음 화면 튜토리얼 버튼: 팀 만들기 · 팀 코드로 참여와 같은 네모, 색은 연노랑 */
+.welcome-card .btn.tutorial-again{display:block;width:100%;padding:14px;margin-bottom:10px;font-size:1.05rem;font-weight:900;background:#fff3c4;color:#7a5200;border:2px solid #e8b400;box-shadow:0 2px 6px rgba(232,180,0,.2)}
+.welcome-card .btn.tutorial-again:hover{background:#ffeaa0}
+/* 처음 화면의 넘기는 설명 카드 */
+.tutorial{position:relative;padding:44px 0 24px}
+.tutorial-skip{position:absolute;top:12px;right:14px;border:none;background:none;font:inherit;font-size:.9rem;font-weight:700;color:var(--muted);padding:6px 4px;cursor:pointer}
+.tutorial-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.tutorial-track::-webkit-scrollbar{display:none}
+.tutorial-slide{flex:0 0 100%;scroll-snap-align:center;box-sizing:border-box;padding:0 24px;min-height:270px;word-break:keep-all}
+.tutorial-icon{display:inline-flex;align-items:center;justify-content:center;width:76px;height:76px;margin-bottom:14px;border-radius:50%;background:var(--primary-pale);color:var(--primary-dark)}
+.tutorial-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;text-align:left}
+.tutorial-list li{background:var(--bg);border-radius:var(--radius-sm);padding:10px 12px;color:var(--text);font-size:.95rem;line-height:1.45}
+.tutorial-dots{display:flex;justify-content:center;gap:4px;margin:4px 0 16px}
+.tutorial-dot{width:24px;height:24px;padding:0;border:none;background:none;cursor:pointer;position:relative}
+.tutorial-dot::after{content:"";position:absolute;inset:8px;border-radius:50%;background:#c9dccf;transition:background .2s,transform .2s}
+.tutorial-dot.on::after{background:var(--primary);transform:scale(1.25)}
+.tutorial-next{display:block;width:calc(100% - 44px);margin:0 auto;padding:14px;font-size:1.05rem}
 .card{
   position:relative;
   background:var(--surface);

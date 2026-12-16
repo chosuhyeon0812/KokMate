@@ -292,11 +292,12 @@ export function readInviteCode() {
 }
 
 // 내 컴퓨터의 개발용 주소(localhost 등)는 다른 폰에서 안 열리므로, 그때는 실제 배포 주소로 링크를 만든다.
-const PUBLIC_ORIGIN = 'https://kokmate-one.vercel.app';
+// 예전 주소(kokmate-one.vercel.app)로 깔린 앱에서 보내도 새로 오는 사람은 새 주소로 들어오게 한다.
+const PUBLIC_ORIGIN = 'https://www.kokmate.co.kr';
 function shareOrigin() {
   const h = location.hostname;
   const local = h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || h.endsWith('.local') || /^(10|192\.168|172\.(1[6-9]|2\d|3[01]))\./.test(h);
-  return local ? PUBLIC_ORIGIN : location.origin;
+  return local || h.endsWith('.vercel.app') ? PUBLIC_ORIGIN : location.origin;
 }
 
 export function inviteLink(code) {

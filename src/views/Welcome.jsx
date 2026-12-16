@@ -1,6 +1,6 @@
 /* 처음 여는 기기에서 보이는 화면: 팀 만들기 / 팀 코드로 참여 / 이 기기에서만 쓰기.
    예전부터 쓰던 기기(저장된 데이터가 있는 기기)나 팀에 들어간 기기에서는 보이지 않는다.
-   팀을 고르기 전에 옆으로 넘기는 설명 카드 3장을 먼저 보여준다. (초대 링크로 들어왔으면 바로 참여 화면) */
+   '튜토리얼' 버튼을 누르면 옆으로 넘기는 설명 카드 3장을 보여준다. */
 import { useRef, useState } from 'react';
 import logo from '../assets/logo.svg';
 import { NoTeam } from '../components/TeamCard';
@@ -56,7 +56,8 @@ function Tutorial({ onDone }) {
 }
 
 export default function Welcome({ onSkip, initialCode }) {
-  const [showTutorial, setShowTutorial] = useState(!initialCode);
+  // 처음엔 팀 고르는 화면부터. 튜토리얼 카드는 '튜토리얼' 버튼을 눌렀을 때만 보여준다.
+  const [showTutorial, setShowTutorial] = useState(false);
   if (showTutorial) return <main className="welcome"><Tutorial onDone={() => setShowTutorial(false)} /></main>;
   return (
     <main className="welcome">

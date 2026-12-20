@@ -242,6 +242,11 @@ export function setShuttleNote(id, note) {
   update(d => { playerById(d, id).shuttleNote = note; });
 }
 
+// 경기 시작할 때 "콕 받았어요"를 누르면 그 사람들을 한꺼번에 제출로 표시한다.
+export function markShuttlesDone(ids) {
+  update(d => { ids.forEach(id => { const p = playerById(d, id); if (p) p.shuttleDone = true; }); });
+}
+
 export function resetShuttles() {
   update(d => { d.players.forEach(p => { p.shuttleDone = false; p.shuttleNote = ''; }); });
 }

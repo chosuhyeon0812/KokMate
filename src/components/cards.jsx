@@ -13,6 +13,22 @@ import { playerName, playerById, playingPlayerIds, activeGameOnCourt, waitingDur
 import { useEndGame } from '../modals/EndGameModal';
 import PlayerPicker from '../modals/PlayerPicker';
 
+// 경기를 시작할 때 콕을 아직 안 낸 사람이 있으면 한 번 묻는다. (모임장·운영진도 경기에 들어가니 빠뜨리기 쉬워서)
+// 받았어요 → 콕 제출로 체크하고 시작, 그냥 시작 → 체크 없이 시작(다음 경기에 또 물음), 바깥을 눌러 닫으면 시작하지 않는다.
+// 시작해도 되면 true.
+export function useShuttleCheck() {
+  const { ask } = useUI();
+  return async ids => {
+    const state = getState();
+    const unpaid = ids.filter(Boolean).map(id => playerById(state, id)).filter(p => p && !p.shuttleDone);
+    if (!unpaid.length) return true;
+    const answer = await ask(`${unpaid.map(p => p.name).join(', ')} 님이 아직 콕을 안 냈어요.`, { title: '🏸 콕 받으셨나요?', ok: '받았어요', cancel: '그냥 시작', dismiss: null });
+    if (answer === null) return false;
+    if (answer) actions.markShuttlesDone(unpaid.map(p => p.id));
+    return true;
+  };
+}
+
 // 사람 카드 이름이 칸보다 길면 글자를 줄여 한 줄에 맞추려고, 이름 줄의 대략적인 길이(글자 수)를 CSS에 넘긴다. (이름 + ' / C' + 게스트 G)
 export function nameFit(player) {
   return { '--name-len': player.name.length + 2 + (isGuest(player) ? 1.4 : 0) };
@@ -80,6 +96,7 @@ export function TeamLine({ teamA, teamB, size = 4, label, style, live, meta = tr
 function LiveGameMenu({ gameId }) {
   const state = useAppState();
   const { openModal, closeModal, toast, warn, ask } = useUI();
+  const checkShuttles = useShuttleCheck();
   const [movingCourt, setMovingCourt] = useState(false);
   const g = state.games.find(x => x.id === gameId && x.status === 'progress');
   if (!g) return null;
@@ -92,8 +109,9 @@ function LiveGameMenu({ gameId }) {
   };
 
   // 지금 경기는 기록(경기 수 +1)하고 같은 코트·같은 멤버로 새 경기를 0분부터. 새 경기가 그대로일 때만 되돌릴 수 있다.
-  const replay = () => {
+  const replay = async () => {
     const court = g.court;
+    if (!(await checkShuttles(g.teamA.concat(g.teamB)))) return;
     closeModal();
     const newId = actions.replayGame(g.id);
     toast(`${court}번 코트에서 같은 멤버로 한 게임 더 시작했어요.`, { action: { label: '되돌리기', onClick: () => {
@@ -168,16 +186,18 @@ export function LiveCourtCard({ game: g }) {
 export function WaitingCard({ match: w, no }) {
   const state = useAppState();
   const { toast, warn, openModal } = useUI();
+  const checkShuttles = useShuttleCheck();
   const playing = playingPlayerIds(state);
   const hasPlaying = w.teamA.concat(w.teamB).some(id => playing.has(id));
 
   const free = freeCourts(state);
 
   // 빈 코트마다 버튼을 하나씩 보여주고, 누른 코트에서 바로 시작한다.
-  const start = court => {
+  const start = async court => {
     const stillPlaying = w.teamA.concat(w.teamB).filter(pid => playing.has(pid));
     if (stillPlaying.length) { warn(`아직 경기 중인 선수가 있어 시작할 수 없어요: ${stillPlaying.map(id => playerName(state, id)).join(', ')}`); return; }
     if (activeGameOnCourt(state, court)) { warn(`${court}번 코트에서 이미 다른 경기가 진행 중이에요.`); return; }
+    if (!(await checkShuttles(w.teamA.concat(w.teamB)))) return;
     actions.startWaitingMatch(w.id, court);
     toast(`대기 ${no}번 경기를 ${court}번 코트에서 시작했어요.`);
   };

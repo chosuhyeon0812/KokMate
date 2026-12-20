@@ -64,7 +64,7 @@ export default function App() {
   const modalOpen = useRef(false);
   const setModal = useCallback(m => { modalOpen.current = !!m; setModalRaw(m); }, []);
   const [toastMsg, setToastMsg] = useState(null); // { msg, id }
-  const [askDlg, setAskDlg] = useState(null); // { message, title, ok, cancel, danger, resolve }
+  const [askDlg, setAskDlg] = useState(null); // { message, title, ok, cancel, danger, dismiss, resolve } dismiss: 바깥을 눌러 닫았을 때 돌려줄 값(없으면 false)
   const [, setTick] = useState(0);
   const toastTimer = useRef();
   // 앱을 열 때마다 맨 앞에 잠깐 초록 화면을 보여준다.
@@ -178,7 +178,7 @@ export default function App() {
         </div>
       )}
       {askDlg && (
-        <div className="modal-root ask-root" onClick={e => { if (e.target === e.currentTarget) { askDlg.resolve(false); setAskDlg(null); } }}>
+        <div className="modal-root ask-root" onClick={e => { if (e.target === e.currentTarget) { askDlg.resolve('dismiss' in askDlg ? askDlg.dismiss : false); setAskDlg(null); } }}>
           <div className="modal-box ask-box" role="alertdialog" aria-modal="true">
             {askDlg.title && <h3>{askDlg.title}</h3>}
             <p className="ask-message">{askDlg.message}</p>

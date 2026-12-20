@@ -8,7 +8,7 @@ import {
   playerById, availablePlayers, playingPlayerIds, waitingModalPlayers, waitingCounts,
   fairnessCompare, freeCourts, waitLabel, LONG_REST_MS, teamSize,
 } from '../lib/selectors';
-import { EmptyHint, GuestTag, nameFit } from '../components/cards';
+import { EmptyHint, GuestTag, nameFit, useShuttleCheck } from '../components/cards';
 import { rankFills } from '../lib/matching';
 
 const emptySlots = size => Array(size).fill(null);
@@ -47,6 +47,7 @@ function pickNotes(state, sel) {
 export default function PlayerPicker({ mode, presetCourt, waitingId, gameId }) {
   const state = useAppState();
   const { toast, warn, closeModal, switchView } = useUI();
+  const checkShuttles = useShuttleCheck();
   const wait = mode === 'editWaiting' ? state.waitingMatches.find(w => w.id === waitingId) : null;
   const game = mode === 'editGame' ? state.games.find(g => g.id === gameId && g.status === 'progress') : null;
   const preset = wait || game;
@@ -124,11 +125,12 @@ export default function PlayerPicker({ mode, presetCourt, waitingId, gameId }) {
     setSelection(fillWith(base, list[i]));
   };
 
-  const submit = () => {
+  const submit = async () => {
     if (mode === 'manual' && !court) { warn('코트를 골라 주세요.'); return; }
     if (filled !== size) { warn(`${size}칸을 모두 채워 주세요. 모임 밖 사람은 노란 "외부" 칸을 누르세요.`); return; }
     const members = selection.map(id => (isOutsider(id) ? null : id)); // '외부' 자리는 빼고 저장
     if (mode === 'manual') {
+      if (!(await checkShuttles(members))) return;
       actions.startGame(court, members);
       closeModal();
       toast('경기를 시작했어요.');
@@ -139,6 +141,9 @@ export default function PlayerPicker({ mode, presetCourt, waitingId, gameId }) {
       closeModal();
       toast('대기 코트에 넣었어요.');
     } else if (mode === 'editGame') {
+      // 새로 들어가는 사람만 묻는다. (원래 있던 사람은 시작할 때 이미 물었음)
+      const before = game.teamA.concat(game.teamB);
+      if (!(await checkShuttles(members.filter(id => id && !before.includes(id))))) return;
       actions.updateGamePlayers(gameId, members);
       closeModal();
       toast(`${game.court}번 코트 선수를 바꿨어요.`);

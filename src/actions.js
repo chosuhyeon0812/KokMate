@@ -34,6 +34,7 @@ function clearSessionData(d) {
 // 게스트는 명단에서 지운다. (지난 모임 기록에는 이름이 따로 저장돼 있어서 남는다)
 function clearForNextSession(d) {
   d.players = d.players.filter(p => !isGuest(p));
+  dropPartnerRefs(d);
   d.players.forEach(p => { p.active = false; p.resting = false; p.restSince = null; });
   d.settings.courts = [];
 }
@@ -182,16 +183,35 @@ function linkHistory(d, playerId) {
   }));
 }
 
+// 대회 파트너는 서로 짝이라, 한쪽 목록을 바꾸면 상대 쪽 목록도 같이 바꾼다.
+function syncPartners(d, id, partners) {
+  d.players.forEach(p => {
+    if (p.id === id) return;
+    const list = p.partners || [];
+    const has = list.includes(id), should = partners.includes(p.id);
+    if (should && !has) p.partners = list.concat(id);
+    if (!should && has) p.partners = list.filter(x => x !== id);
+  });
+}
+
+// 명단에서 빠진 사람(삭제, 모임 종료로 빠진 게스트)은 다른 사람의 파트너 목록에서도 뺀다.
+function dropPartnerRefs(d) {
+  const ids = new Set(d.players.map(p => p.id));
+  d.players.forEach(p => { if (p.partners) p.partners = p.partners.filter(x => ids.has(x)); });
+}
+
 export function savePlayer(id, fields) {
   update(d => {
+    let pid = id;
     if (id) {
       linkHistory(d, id); // 이름을 바꾸기 전에 묶어둬야 바뀐 뒤에도 찾는다
       Object.assign(playerById(d, id), fields);
     } else {
-      const newId = uid('p');
-      d.players.push({ id: newId, ...fields, active: false, resting: false, totalGames: 0, wins: 0, losses: 0, shuttleDone: false, restSince: null });
-      linkHistory(d, newId);
+      pid = uid('p');
+      d.players.push({ id: pid, ...fields, active: false, resting: false, totalGames: 0, wins: 0, losses: 0, shuttleDone: false, restSince: null });
+      linkHistory(d, pid);
     }
+    if (fields.partners) syncPartners(d, pid, fields.partners);
   });
 }
 
@@ -199,6 +219,7 @@ export function deletePlayer(id) {
   update(d => {
     d.formerNames[id] = playerById(d, id).name;
     d.players = d.players.filter(p => p.id !== id);
+    dropPartnerRefs(d);
   });
 }
 

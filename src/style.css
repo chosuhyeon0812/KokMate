@@ -1108,3 +1108,15 @@ a.team-info-row{text-decoration:none}
 .meet-note{white-space:pre-line;line-height:1.6;font-size:1rem;color:var(--text)}
 .team-link-del{flex:none;align-self:center;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:#a3b1a9;font:inherit;font-size:1rem;font-weight:700;cursor:pointer;transition:color .15s ease, background-color .15s ease}
 .team-link-del:hover,.team-link-del:active{color:var(--danger);background:var(--danger-pale)}
+
+/* 대회 파트너: 회원 수정 창의 이름표 · 고르는 창 위 "○○의 파트너" 줄 */
+.partner-field{display:flex;flex-direction:column;gap:6px}
+.partner-label{font-size:.95rem;font-weight:700;color:var(--text)}
+.partner-chips{display:flex;flex-wrap:wrap;gap:6px}
+.partner-chip{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 6px 0 12px;border-radius:999px;background:var(--primary-pale);border:1.5px solid var(--primary);color:var(--primary-dark);font:inherit;font-size:.95rem;font-weight:800}
+.partner-chip button{width:28px;height:28px;border:none;background:none;color:var(--muted);font-size:.9rem;cursor:pointer}
+.partner-chip.pick{padding:0 14px;min-height:40px;background:#fff;cursor:pointer}
+.partner-chip.pick:active{transform:scale(.95)}
+.partner-add{min-height:36px;padding:0 14px;border-radius:999px;border:1.5px dashed var(--primary);background:#fff;color:var(--primary-dark);font:inherit;font-size:.95rem;font-weight:800;cursor:pointer}
+.partner-row{background:var(--primary-pale);border:1.5px solid #9ccfb0;border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.partner-row-title{font-size:.85rem;font-weight:900;color:var(--primary-dark);margin-bottom:8px}

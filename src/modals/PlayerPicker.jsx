@@ -6,7 +6,7 @@ import * as actions from '../actions';
 import { MAX_WAITING } from '../lib/utils';
 import {
   playerById, availablePlayers, playingPlayerIds, waitingModalPlayers, waitingCounts,
-  fairnessCompare, freeCourts, waitLabel, LONG_REST_MS, teamSize,
+  fairnessCompare, freeCourts, waitLabel, LONG_REST_MS, teamSize, partnersOf,
 } from '../lib/selectors';
 import { EmptyHint, GuestTag, nameFit, useShuttleCheck } from '../components/cards';
 import { rankFills } from '../lib/matching';
@@ -59,6 +59,8 @@ export default function PlayerPicker({ mode, presetCourt, waitingId, gameId }) {
   const [courtChoice, setCourtChoice] = useState(presetCourt || null);
   // 마지막 ✨ 추천: 누르기 전 칸(base), 좋은 순서의 조합들(list), 지금 보여주는 순번(i)
   const [recs, setRecs] = useState(null);
+  // 마지막으로 누른 사람. 그 사람의 대회 파트너를 위에 한 줄로 띄운다.
+  const [lastPicked, setLastPicked] = useState(null);
 
   if (mode === 'editWaiting' && !wait) return null;
   if (mode === 'editGame' && !game) return null;
@@ -94,6 +96,19 @@ export default function PlayerPicker({ mode, presetCourt, waitingId, gameId }) {
     if (selection.includes(id)) { unpick(id); return; }
     if (filled >= size) { warn(`이미 ${size}명을 골랐어요. 뺄 사람을 먼저 눌러주세요.`); return; }
     setSelection(prev => { const next = [...prev]; next[next.indexOf(null)] = id; return next; });
+    setLastPicked(id);
+  };
+
+  // 파트너 줄에서 누르면 그 사람과 같은 편 칸(1·2번 또는 3·4번)에 넣는다. 같은 편이 차 있으면 빈 칸 아무 데나.
+  const pickPartner = (anchorId, id) => {
+    if (filled >= size) return;
+    setSelection(prev => {
+      const next = [...prev];
+      const a = next.indexOf(anchorId);
+      const mate = a === -1 ? -1 : (a % 2 === 0 ? a + 1 : a - 1);
+      next[mate !== -1 && next[mate] === null ? mate : next.indexOf(null)] = id;
+      return next;
+    });
   };
 
   const unpick = id => setSelection(prev => prev.map(x => (x === id ? null : x)));
@@ -176,6 +191,20 @@ export default function PlayerPicker({ mode, presetCourt, waitingId, gameId }) {
   );
 
   const full = filled >= size;
+  // 대회 파트너 줄: 마지막으로 고른 사람(빠졌으면 고른 사람 중 맨 뒤)의 파트너 중 지금 고를 수 있는 사람만. 단식이거나 다 찼으면 안 띄운다.
+  const anchorId = selection.includes(lastPicked) ? lastPicked : [...selection].reverse().find(id => id && !isOutsider(id));
+  const anchor = anchorId && playerById(state, anchorId);
+  const partnerChoices = !singles && !full && anchor
+    ? partnersOf(state, anchor).filter(p => !selection.includes(p.id) && pool.some(x => x.id === p.id) && (forWaiting || !playing.has(p.id) || (game && game.teamA.concat(game.teamB).includes(p.id))))
+    : [];
+  const partnerRow = partnerChoices.length > 0 && (
+    <div className="partner-row">
+      <div className="partner-row-title">{anchor.name}의 파트너</div>
+      <div className="partner-chips">
+        {partnerChoices.map(p => <button key={p.id} type="button" className="partner-chip pick" onClick={() => pickPartner(anchor.id, p.id)}>{p.name}</button>)}
+      </div>
+    </div>
+  );
   // 고른 '외부' 칸은 모두 보여주고, 더 넣을 수 있으면 빈 '외부' 칸을 하나 더 둔다. (우리 사람이 1명은 있어야 하니 칸 수보다 1개 적게)
   const pickedOutsiders = selection.filter(isOutsider);
   const nextOutsider = pickedOutsiders.length < size - 1 && OUTSIDERS.find(o => !selection.includes(o));
@@ -237,6 +266,7 @@ export default function PlayerPicker({ mode, presetCourt, waitingId, gameId }) {
           </select>
         </div>
         {slots}
+        {partnerRow}
         {grid}
         {actionsRow('경기 시작')}
       </>
@@ -249,6 +279,7 @@ export default function PlayerPicker({ mode, presetCourt, waitingId, gameId }) {
         {title('대기 코트 추가')}
         <p className="muted" style={{ marginTop: -6, fontSize: '.82rem' }}>다음 경기 멤버를 미리 정해둬요. 지금 경기 중인 선수도 넣을 수 있어요.</p>
         {slots}
+        {partnerRow}
         {grid}
         {actionsRow('대기 코트에 추가')}
       </>
@@ -261,6 +292,7 @@ export default function PlayerPicker({ mode, presetCourt, waitingId, gameId }) {
         {title(`선수 바꾸기 · ${game.court}번 코트`)}
         <p className="muted" style={{ marginTop: -6, fontSize: '.82rem' }}>바꿀 사람을 눌러 빼고, 들어갈 사람을 고르세요.</p>
         {slots}
+        {partnerRow}
         {grid}
         {actionsRow('저장')}
       </>
@@ -271,6 +303,7 @@ export default function PlayerPicker({ mode, presetCourt, waitingId, gameId }) {
     <>
       {title('대기 코트 수정')}
       {slots}
+      {partnerRow}
       {grid}
       {actionsRow('저장')}
     </>

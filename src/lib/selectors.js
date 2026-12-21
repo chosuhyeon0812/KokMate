@@ -109,3 +109,7 @@ export function waitingModalPlayers(state, exceptId) {
   return eligiblePlayers(state).filter(p => (counts.get(p.id) || 0) < MAX_WAITING_PER_PLAYER);
 }
 
+// 대회 파트너 (명단에 아직 있는 사람만)
+export function partnersOf(state, p) {
+  return (p && p.partners || []).map(id => playerById(state, id)).filter(Boolean);
+}

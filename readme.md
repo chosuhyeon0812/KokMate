@@ -1,6 +1,6 @@
 # 콕메이트 (KokMate)
 
-![콕메이트 브랜드 가이드](docs/brand-guide.png)
+![콕메이트 브랜드 가이드](readme-images/brand-guide.png)
 
 배드민턴 모임에서 **누가 다음 경기에 들어갈지** 쉽게 정하고, 코트 현황·대기·콕 제출을 한 화면에서 관리하는 웹앱이다.
 
@@ -34,7 +34,7 @@
 
 | 경기 만들기 | 경기 끝내기 | 모임 종료 |
 |---|---|---|
-| ![경기 만들기](docs/gif/1-make-game.gif) | ![경기 끝내기](docs/gif/2-end-game.gif) | ![모임 종료](docs/gif/3-end-session.gif) |
+| ![경기 만들기](readme-images/gif/1-make-game.gif) | ![경기 끝내기](readme-images/gif/2-end-game.gif) | ![모임 종료](readme-images/gif/3-end-session.gif) |
 
 ---
 
@@ -145,7 +145,7 @@
 - 아직 로그인이 없어서 **팀 코드를 아는 사람은 누구나 데이터를 보고 고칠 수 있다.** 팀원에게만 공유한다.
 - 새 휴대폰은 빈 회원 명단으로 시작하고, 팀에 참여하면 팀 명단이 들어온다.
 
-<img src="docs/다른-모임-시작-안내.png" alt="다른 모임 시작 안내" width="360">
+<img src="readme-images/다른-모임-시작-안내.png" alt="다른 모임 시작 안내" width="360">
 
 ---
 
@@ -167,7 +167,7 @@ npm run preview  # 빌드 결과 미리보기
 
 **오류 알림**: Sentry(`@sentry/react`)를 붙여 두었다. sentry.io에서 React 프로젝트를 만들고 DSN 주소를 Vercel → Settings → Environment Variables에 `VITE_SENTRY_DSN`으로 넣은 뒤 다시 배포하면 켜진다. 안 넣으면 꺼져 있고, 내 컴퓨터에서도 안 보낸다. 팀 코드(`?team=`)는 보내지 않는다.
 
-**개인정보 처리방침**: 초안이 `docs/개인정보-처리방침.md`에 있다. 카카오 로그인을 넣을 때 고쳐서 앱 안에 페이지로 넣는다.
+**개인정보 처리방침**: 초안은 `docs/개인정보-처리방침.md`(git에는 안 올림, 내 컴퓨터에만)에 있다. 카카오 로그인을 넣을 때 고쳐서 앱 안에 페이지로 넣는다.
 
 ### 폴더 구조
 

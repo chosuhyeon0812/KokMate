@@ -223,13 +223,14 @@ export function deletePlayer(id) {
   });
 }
 
+// 휴식한 시간도 대기 시간에 넣는다: 휴식으로 빼거나 복귀해도 restSince는 그대로 둔다.
 export function toggleRest(id) {
-  update(d => { const p = playerById(d, id); p.resting = !p.resting; p.restSince = Date.now(); });
+  update(d => { const p = playerById(d, id); p.resting = !p.resting; p.restSince = p.restSince || Date.now(); });
 }
 
-// 대기 중 칸을 눌러 휴식으로 뺐다가 되돌릴 때: 원래 쉰 시간(다음 차례 순서)을 그대로 살린다.
-export function undoRest(id, restSince) {
-  update(d => { const p = playerById(d, id); p.resting = false; p.restSince = restSince; });
+// 대기 중 칸을 눌러 휴식으로 뺐다가 되돌릴 때. (이미 복귀했으면 그대로)
+export function undoRest(id) {
+  update(d => { const p = playerById(d, id); p.resting = false; });
 }
 
 export function toggleActive(id) {

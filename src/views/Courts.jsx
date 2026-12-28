@@ -100,9 +100,8 @@ function Bench() {
   const resting = restingPlayers.length;
   // 대기 중 칸을 누르면 휴식으로 뺀다. 잘못 눌렀으면 되돌리기로 원래 차례 그대로 돌아온다.
   const rest = p => {
-    const since = p.restSince;
     actions.toggleRest(p.id);
-    toast(`${p.name}님을 휴식으로 뺐어요.`, { action: { label: '되돌리기', onClick: () => actions.undoRest(p.id, since) } });
+    toast(`${p.name}님을 휴식으로 뺐어요.`, { action: { label: '되돌리기', onClick: () => actions.undoRest(p.id) } });
   };
 
   return (
@@ -137,7 +136,7 @@ function Bench() {
                 onClick={() => { actions.toggleRest(p.id); toast(`${p.name}님 휴식을 끝냈어요.`); }}>
                 <span className="bench-games">{p.totalGames}경기</span>
                 <span className="bench-name">{p.name} <span className="bench-level">/ {p.level}</span><GuestTag player={p} /></span>
-                <span className="bench-wait">휴식</span>
+                <span className="bench-wait">{waitLabel(p)}</span>
               </button>
             ))}
           </div>}

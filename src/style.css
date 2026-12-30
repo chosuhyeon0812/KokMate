@@ -613,6 +613,13 @@ button.bench-chip:active{transform:scale(.96)}
 /* 진행 중 코트 오른쪽 위 작은 '종료' 버튼 */
 /* 빈 코트의 ✕와 높이(28px)를 맞춰서, 빈 코트와 진행 중 코트의 제목 줄 높이가 같게 */
 .court-title-right{display:inline-flex;align-items:center;gap:10px}
+.matching .court-title-right{gap:7px;white-space:nowrap}
+.court-title-left{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+/* 진행 중 코트의 '경기 관리' ⋯. 보이는 건 작아도 누르는 자리는 위아래로 넓게 */
+.court-more{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:28px;margin:-2px 0;padding:0;border:none;border-radius:999px;background:var(--primary-pale-2);color:var(--primary-dark);cursor:pointer}
+.court-more::after{content:"";position:absolute;inset:-7px -5px}
+.court-more:hover,.court-more:focus-visible{background:#bfeccf}
+.court-more:active{transform:scale(.95)}
 .court-end{flex:none;display:inline-flex;align-items:center;justify-content:center;height:28px;margin:-2px 0;padding:0 13px;border:none;border-radius:999px;background:var(--primary);color:#fff;font:inherit;font-size:.86rem;font-weight:800;line-height:1;letter-spacing:.02em;cursor:pointer;box-shadow:0 2px 6px rgba(26,168,82,.25)}
 .court-end:hover,.court-end:focus-visible{background:var(--primary-dark)}
 .court-end:active{transform:scale(.95)}
@@ -1130,6 +1137,15 @@ a.team-info-row{text-decoration:none}
 .matching .wait-actions{flex-wrap:nowrap}
 .matching .card-actions .btn.wait-start{flex:1 1 0;min-width:0;padding:8px 6px;font-size:.95rem}
 .matching .wait-actions .soft-pill{flex:none;height:38px;padding:0 12px}
+/* 좁은 코트 칸(패드 반반): 두 자리 코트 번호나 1시간 넘는 경기도 제목이 한 줄에 */
+.matching .court-title{container-type:inline-size}
+@container (max-width:245px){
+  .matching .court-title-left{font-size:.85rem;gap:4px}
+  .matching .court-title-right{gap:5px}
+  .matching .status-dot.live.elapsed{font-size:.88rem;gap:4px}
+  .matching .court-more{width:28px}
+  .matching .court-end{padding:0 9px;font-size:.8rem}
+}
 /* 좁은 사람 칸: '경기 중'이 왼쪽 경기 수를 가리지 않게 작게 */
 @container (max-width:110px){
   .matching .name-chip .chip-games{left:5px;font-size:.7rem}

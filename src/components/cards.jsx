@@ -4,10 +4,10 @@ import { useUI } from '../ui';
 import * as actions from '../actions';
 import { isGuest } from '../lib/utils';
 
-// 진행 중 코트의 경과 시간: 막 시작하면 '0분', 그 뒤로 '7분', '12분', '1시간 5분'
+// 진행 중 코트의 경과 시간: '0분', '12분', 1시간부터는 분을 빼고 '1시간', '2시간'. (제목 줄이 좁아서)
 function elapsedLabel(startTs) {
   const mins = Math.max(0, Math.floor((Date.now() - startTs) / 60000));
-  return mins < 60 ? `${mins}분` : `${Math.floor(mins / 60)}시간 ${mins % 60}분`;
+  return mins < 60 ? `${mins}분` : `${Math.floor(mins / 60)}시간`;
 }
 import { playerName, playerById, playingPlayerIds, activeGameOnCourt, waitingDuration, freeCourts, waitLabel, LONG_REST_MS, teamSize } from '../lib/selectors';
 import { useEndGame } from '../modals/EndGameModal';
@@ -168,7 +168,12 @@ export function LiveCourtCard({ game: g }) {
   return (
     <div className="court-card playing">
       <div className="court-title">
-        <span>{g.court}번 코트</span>
+        {/* 가끔 쓰는 '경기 관리'는 작은 ⋯로. '종료'와 잘못 누르지 않게 코트 번호 옆에 둔다. */}
+        <span className="court-title-left">{g.court}번 코트
+          <button type="button" className="court-more" aria-label={`${g.court}번 코트 경기 관리`} title="경기 관리" onClick={() => openModal(<LiveGameMenu gameId={g.id} />)}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2.2" /><circle cx="12" cy="12" r="2.2" /><circle cx="19" cy="12" r="2.2" /></svg>
+          </button>
+        </span>
         {/* 제일 자주 하는 경기 종료는 오른쪽 위 작은 버튼으로 바로 (되돌리기 가능). '경기 관리' 창 안에도 그대로 있다. */}
         <span className="court-title-right">
           <span className="status-dot live elapsed"><span className="dot"></span>{elapsedLabel(g.startTime)}</span>
@@ -176,9 +181,6 @@ export function LiveCourtCard({ game: g }) {
         </span>
       </div>
       <TeamLine teamA={g.teamA} teamB={g.teamB} size={teamSize(g)} label={id => playerName(state, id)} live />
-      <div className="card-actions">
-        <button className="btn btn-accent btn-sm btn-block" onClick={() => openModal(<LiveGameMenu gameId={g.id} />)}>경기 관리</button>
-      </div>
     </div>
   );
 }

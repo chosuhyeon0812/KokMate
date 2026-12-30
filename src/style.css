@@ -519,7 +519,7 @@ tr:last-child td{border-bottom:none}
 .quiet-pill:active{transform:scale(.96)}
 /* 진행 중인 경기가 있어 아직 종료할 수 없을 때: 흐리게. 누르면 이유를 알려준다 */
 .quiet-pill.blocked,.quiet-pill.blocked:hover,.quiet-pill.blocked:focus-visible{color:#aab5af;border-color:#e1e7e3;background:#f3f5f4;cursor:not-allowed}
-/* 오늘 모임 카드: 참석 인원 한 줄 (누르면 참석자 바꾸기) */
+/* 오늘의 메이트 카드: 참석 인원 한 줄 (누르면 참석자 바꾸기) */
 .attend-summary{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;width:100%;padding:12px 16px;border:2px solid var(--primary);border-radius:16px;background:var(--primary-pale);color:var(--text);font:inherit;text-align:left;cursor:pointer}
 .attend-summary:hover,.attend-summary:focus-visible{background:var(--primary-pale-2)}
 .attend-summary-main{font-size:1.1rem;font-weight:800}
@@ -586,12 +586,7 @@ button.bench-chip{font:inherit;color:inherit;cursor:pointer;transition:transform
 button.bench-chip:hover,button.bench-chip:focus-visible{filter:brightness(.95)}
 button.bench-chip:active{transform:scale(.96)}
 .bench-chip.resting,.bench-chip.resting.male,.bench-chip.resting.female{background:#eceff1;border:2.5px solid #b0b8bf}
-.court-add{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);margin-top:10px}
-/* 코트 목록 끝의 점선 '+ 코트 추가' 칸 */
-.court-add-tile{border:2px dashed var(--primary);background:var(--primary-pale);font:inherit;color:var(--primary-dark);min-height:96px}
-button.court-add-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;cursor:pointer;font-weight:800;font-size:.98rem}
-button.court-add-tile:hover,button.court-add-tile:focus-visible{background:var(--primary-pale-2)}
-.court-add-plus{font-size:1.6rem;line-height:1;font-weight:500}
+.court-add{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);margin-bottom:12px}
 /* 순위표 '공유': 옅은 초록 알약 + 화살표 (추가 버튼과 같은 높이) */
 .share-pill,.soft-pill{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 15px 0 12px;border:1.5px solid var(--primary);border-radius:999px;background:var(--primary-pale);color:var(--primary-dark);font:inherit;font-size:.92rem;font-weight:900;cursor:pointer;transition:background-color .15s ease, transform .1s ease}
 .share-pill:hover,.share-pill:focus-visible,.soft-pill:hover,.soft-pill:focus-visible{background:var(--primary-pale-2)}
@@ -613,7 +608,6 @@ button.court-add-tile:hover,button.court-add-tile:focus-visible{background:var(-
 .info-tip.right .info-tip-bubble{left:auto;right:-6px}
 .info-tip.open .info-tip-bubble{opacity:1;visibility:visible;transform:none}
 @media (hover:hover){.info-tip:hover .info-tip-bubble{opacity:1;visibility:visible;transform:none}}
-.court-add-tile.open{border-color:var(--primary-light);border-style:solid}
 /* 빈 코트 빼기 · 코트 추가 닫기: 회색 동그라미 ✕ (기록 삭제의 빨간 ✕와 달리 지워도 되는 거라 차분하게) */
 .court-remove{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin:-2px 0;padding:0;border:none;border-radius:50%;background:#e6ebe8;color:var(--muted);font-size:.75rem;font-weight:800;line-height:1;cursor:pointer}
 /* 진행 중 코트 오른쪽 위 작은 '종료' 버튼 */
@@ -1120,3 +1114,37 @@ a.team-info-row{text-decoration:none}
 .partner-add{min-height:36px;padding:0 14px;border-radius:999px;border:1.5px dashed var(--primary);background:#fff;color:var(--primary-dark);font:inherit;font-size:.95rem;font-weight:800;cursor:pointer}
 .partner-row{background:var(--primary-pale);border:1.5px solid #9ccfb0;border-radius:12px;padding:10px 12px;margin-bottom:12px}
 .partner-row-title{font-size:.85rem;font-weight:900;color:var(--primary-dark);margin-bottom:8px}
+
+/* ===== 매칭 화면: 스크롤을 줄이려고 카드 높이를 낮추고, 넓은 화면은 반반으로 =====
+   사람 칸은 여기(코트·대기 코트·대기 중)만 같이 낮춘다. 경기 만들기 창은 그대로. */
+.matching .card{padding:14px 14px 13px;margin-bottom:12px}
+.matching .section-row{margin-bottom:10px}
+.matching .court-grid{gap:10px}
+.matching .court-card{padding:10px 12px}
+.matching .court-title{margin-bottom:6px}
+.matching .team-line.four{gap:6px;margin:6px 0}
+.matching .card-actions,.matching .court-pick{margin-top:6px}
+.matching .court-card .btn-sm{padding-top:8px;padding-bottom:8px}
+.matching .section-row h2{margin:0}
+/* 칸이 좁아도 시작 버튼과 수정이 한 줄에 */
+.matching .wait-actions{flex-wrap:nowrap}
+.matching .card-actions .btn.wait-start{flex:1 1 0;min-width:0;padding:8px 6px;font-size:.95rem}
+.matching .wait-actions .soft-pill{flex:none;height:38px;padding:0 12px}
+/* 좁은 사람 칸: '경기 중'이 왼쪽 경기 수를 가리지 않게 작게 */
+@container (max-width:110px){
+  .matching .name-chip .chip-games{left:5px;font-size:.7rem}
+  .matching .name-chip .chip-meta{right:5px;font-size:.7rem}
+  .matching .name-chip.with-meta .chip-meta.chip-playing{padding:0 3px}
+}
+.matching .name-chip.with-meta,.matching .bench-chip{min-height:64px;padding:20px 8px 5px !important}
+.matching .bench{gap:8px}
+.matching .empty-hint{padding:16px 12px}
+.today-card{margin-bottom:14px}
+
+@media (min-width:700px){
+  main.matching{max-width:100rem}
+  .court-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch;margin-bottom:12px}
+  .matching .court-split .card{margin-bottom:0}
+  /* 반쪽 안에서도 자리가 되면 코트를 두 개씩 */
+  .matching .court-grid{grid-template-columns:repeat(auto-fill,minmax(min(13rem,100%),1fr))}
+}

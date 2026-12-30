@@ -146,7 +146,7 @@ export default function App() {
       {splash && <Splash onDone={hideSplash} />}
       {/* 위쪽 초록 머리줄은 없앴다. 로고 · 팀 이름 · 자동 추천/설정/사용법 버튼은 홈 화면 맨 위에 있다. */}
       {showInvite ? <Welcome initialCode={invite} onSkip={() => setInvite(null)} /> : showWelcome ? <Welcome onSkip={skipWelcome} /> : (<>
-      <main key={view} className={`page page-${navDir.current}`}>
+      <main key={view} className={`page page-${navDir.current}${view === 'home' ? ' matching' : ''}`}>
         {view !== 'menu' && (
           <div className="page-head">
             <button type="button" className="back-btn" aria-label="홈으로" title="홈으로" onClick={goHome}>‹</button>

@@ -6,6 +6,7 @@ import Mascot from '../components/Mascot';
 import Icon from '../components/Icons';
 import { useSync } from '../lib/sync';
 import { useTeamManager } from '../components/TeamCard';
+import TodayCard from '../components/TodayCard';
 
 // 메뉴 카드 아이콘은 아래 탭 줄과 같은 선 그림 (components/Icons)
 function MenuIcon({ name }) {
@@ -71,6 +72,8 @@ export default function Menu() {
         <span className="menu-date">{todayLabel()}</span>
         <p className="menu-greet">{greeting}</p>
       </div>
+
+      <TodayCard />
 
       <button type="button" className="menu-start" onClick={() => switchView('home')}>
         <span>매칭 시작하기</span>

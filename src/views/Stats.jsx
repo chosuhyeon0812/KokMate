@@ -53,7 +53,7 @@ export default function Stats() {
           {state.games.some(g => g.status === 'done') && <button type="button" className="quiet-pill" onClick={reset}>초기화</button>}
         </div>
       </div>
-      {todays.length === 0 ? <EmptyHint>"매칭" 화면에서 오늘 참석자를 먼저 선택하세요.</EmptyHint> : (
+      {todays.length === 0 ? <EmptyHint>홈에서 오늘 참석자를 먼저 선택하세요.</EmptyHint> : (
         <>
           <div style={{ overflowX: 'auto' }}>
             <table className="rank-table">
